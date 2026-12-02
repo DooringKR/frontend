@@ -23,14 +23,16 @@ import { useRequired } from "@/components/form/useRequired";
 import BottomBar from "@/components/overlay/BottomBar";
 import Notice from "@/components/state/Notice";
 import { Loading } from "@/components/state/StateViews";
+import Pictogram, { type PictogramName } from "@/components/pictogram/Pictogram";
 
 // 업체 유형 → 애널리틱스 object_name(예전 시트 줄과 같은 값)
-const BUSINESS_TYPES: { value: BusinessType; track: string }[] = [
-    { value: BusinessType.INTERIOR, track: "interior" },
-    { value: BusinessType.FACTORY, track: "factory" },
-    { value: BusinessType.CONSTRUCTION, track: "construction" },
-    { value: BusinessType.INDIVIDUAL_SALES, track: "individual_sales" },
-    { value: BusinessType.ETC, track: "etc" },
+// picto = 선택지 그림(scripts/pictograms 의 join* 장면, 시공은 드릴 install 그대로)
+const BUSINESS_TYPES: { value: BusinessType; track: string; picto: PictogramName }[] = [
+    { value: BusinessType.INTERIOR, track: "interior", picto: "joinInterior" },
+    { value: BusinessType.FACTORY, track: "factory", picto: "joinFactory" },
+    { value: BusinessType.CONSTRUCTION, track: "construction", picto: "install" },
+    { value: BusinessType.INDIVIDUAL_SALES, track: "individual_sales", picto: "joinSales" },
+    { value: BusinessType.ETC, track: "etc", picto: "joinEtc" },
 ];
 
 // 개인고객 링크
@@ -185,7 +187,7 @@ export default function SignupPage() {
                 <Field label="업체 유형" required fieldRef={req.ref("businessType")} error={req.error("businessType")}>
                     <Choose
                         aria-label="업체 유형"
-                        options={BUSINESS_TYPES.map((b) => ({ value: b.value, label: b.value }))}
+                        options={BUSINESS_TYPES.map((b) => ({ value: b.value, label: b.value, image: <Pictogram name={b.picto} /> }))}
                         value={selectedBusinessType}
                         onChange={handleBusinessTypeSelect}
                     />
@@ -197,8 +199,8 @@ export default function SignupPage() {
                         <Choose
                             aria-label="개인고객이신가요?"
                             options={[
-                                { value: "yes", label: "네, 개인고객이에요" },
-                                { value: "no", label: "아니에요" },
+                                { value: "yes", label: "네, 개인고객이에요", image: <Pictogram name="joinCustomer" /> },
+                                { value: "no", label: "아니에요", image: <Pictogram name="joinCompany" /> },
                             ]}
                             value={isIndividualCustomer === null ? null : isIndividualCustomer ? "yes" : "no"}
                             onChange={(v) => setIsIndividualCustomer(v === "yes")}
