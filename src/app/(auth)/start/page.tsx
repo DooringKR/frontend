@@ -29,6 +29,7 @@ import { useRequired } from "@/components/form/useRequired";
 import Sheet from "@/components/overlay/Sheet";
 import Notice from "@/components/state/Notice";
 import { Loading } from "@/components/state/StateViews";
+import { signInDevAccount } from "@/lib/testLogin";
 
 /** auth/callback 이 실패하면 `?error=` 로 보내는 코드 → 이 화면 위에 띄우는 글 */
 const LOGIN_ERRORS: Record<string, string> = {
@@ -38,9 +39,6 @@ const LOGIN_ERRORS: Record<string, string> = {
     unexpected: "일시적인 네트워크 오류입니다. 처음부터 다시 시도해주세요.",
 };
 
-// dev 로그인과 동일한 개발자 계정 (테스트 가입 시 ID: test, PW: test1234 입력하면 이 계정으로 로그인)
-const DEV_EMAIL = "dooringbizclient@dooring.com";
-const DEV_PASSWORD = "187400";
 
 function LoginPageContent() {
     const router = useRouter();
@@ -125,25 +123,15 @@ function LoginPageContent() {
         }
     }, [isLoading]);
 
-    // dev/login과 동일: ID test, PW test1234 입력 시 개발자 계정으로 로그인
+    // 테스트 가입(결제 심사용): ID·PW 확인과 개발자 계정 로그인은 서버(/api/auth/test-login)가 한다
     const handleTestLogin = () => {
         if (!testReq.check()) return;
         testLogin.run(async () => {
-            if (testId.trim() !== "test" || testPw !== "test1234") {
-                throw new Error("ID 또는 비밀번호가 올바르지 않습니다.");
-            }
             await supabase.auth.signOut();
             useCartStore.setState({ cart: null });
             useBizClientStore.setState({ bizClient: null });
 
-            const { data: loginData, error: loginError } = await supabase.auth.signInWithPassword({
-                email: DEV_EMAIL,
-                password: DEV_PASSWORD,
-            });
-            if (loginError) throw new Error("개발자 계정 로그인에 실패했습니다.");
-
-            const session = loginData.session;
-            if (!session) throw new Error("로그인에 실패했습니다.");
+            const session = await signInDevAccount({ id: testId, pw: testPw });
 
             const readBizClientUsecase = new ReadBizClientUsecase(new BizClientSupabaseRepository());
             const bizClientResponse = await readBizClientUsecase.execute(session.user.id);

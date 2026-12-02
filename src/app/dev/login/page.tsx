@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useAction } from "@/components/ui/use-action";
 import { goBack } from "@/lib/nav/go";
 import { supabase } from "@/lib/supabase";
+import { signInDevAccount } from "@/lib/testLogin";
 import { ReadBizClientUsecase } from "@/DDD/usecase/user/read_bizClient_usecase";
 import { BizClientSupabaseRepository } from "@/DDD/data/db/User/bizclient_supabase_repository";
 import { CartSupabaseRepository } from "@/DDD/data/db/CartNOrder/cart_supabase_repository";
@@ -24,9 +25,6 @@ export default function DevLoginPage() {
     // const [glitchText, setGlitchText] = useState("DEVELOPER ACCESS");
     const [showTerminal, setShowTerminal] = useState(false);
 
-    // 개발자 계정 정보
-    const DEV_EMAIL = "dooringbizclient@dooring.com";
-    const DEV_PASSWORD = "187400";
 
     // Matrix 효과를 위한 문자 생성
     useEffect(() => {
@@ -74,34 +72,20 @@ export default function DevLoginPage() {
 
     const handleLogin = () =>
         login.run(async () => {
-            if (devPassword !== DEV_PASSWORD) {
-                setDevPassword("");
-                throw new Error("잘못된 비밀번호입니다.");
-            }
-
             console.log("🔓 개발자 인증 시작");
             // 이전 세션이 남아 있으면 그 계정으로 이어지지 않게 로그아웃을 기다린다
             await supabase.auth.signOut();
             useCartStore.setState({ cart: null });
             useBizClientStore.setState({ bizClient: null });
 
-            // 1. 현재 세션 확인
-            const { data: sessionData } = await supabase.auth.getSession();
-            let currentSession = sessionData.session;
-
-            // 2. 세션이 없으면 개발자 계정으로 로그인 시도
-            if (!currentSession) {
-                const { data: loginData, error: loginError } = await supabase.auth.signInWithPassword({
-                    email: DEV_EMAIL,
-                    password: DEV_PASSWORD
-                });
-                if (loginError) {
-                    console.error("개발자 계정 로그인 오류:", loginError);
-                    throw new Error("개발자 계정 로그인에 실패했습니다.");
-                }
-                currentSession = loginData.session;
+            // 1~2. 비밀번호 확인과 개발자 계정 로그인은 서버(/api/auth/test-login)가 한다
+            let currentSession;
+            try {
+                currentSession = await signInDevAccount({ pw: devPassword });
+            } catch (e) {
+                setDevPassword("");
+                throw e;
             }
-            if (!currentSession) throw new Error("로그인에 실패했습니다.");
 
             // 3. bizClient 조회
             const readBizClientUsecase = new ReadBizClientUsecase(new BizClientSupabaseRepository());
@@ -308,7 +292,6 @@ export default function DevLoginPage() {
                                 <div>System: Dooring Development Terminal</div>
                                 <div>Version: 2.0.24</div>
                                 <div>Access Level: Restricted</div>
-                                <div>Dev Account: {DEV_EMAIL}</div>
                             </div>
                         </div>
                     </div>
@@ -323,9 +306,6 @@ export default function DevLoginPage() {
                         </div>
                         <div className="text-xs text-yellow-500 mb-1">
                             Auto-login with developer account if not authenticated
-                        </div>
-                        <div className="text-xs text-blue-400">
-                            Dev Account: {DEV_EMAIL}
                         </div>
                     </div>
                 </div>
