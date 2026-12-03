@@ -1,9 +1,9 @@
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
-import { steps } from "dooring-design/tailwind3";
+import { steps } from "dooring-design";
 
 // text-label 같은 글자 단계를 글자 크기로 알려 준다(모르면 글자 색으로 보고 text-gray-500 과 겹칠 때 지운다).
-const twMerge = extendTailwindMerge({ extend: { classGroups: { "font-size": [{ text: steps }] } } });
+const twMerge = extendTailwindMerge({ extend: { classGroups: { "font-size": [{ text: [...steps] }] } } });
 
 export const isMaintenanceMode = (): boolean => {
     return false;
