@@ -16,10 +16,8 @@ import useBizClientStore from "@/store/bizClientStore";
 // 측정을 막을 전화번호 목록 (개발자/테스트 계정)
 const EXCLUDED_PHONE_NUMBERS = [
     "01012345678",
-    "01091731643",
     "01059550094",
     "01094401874",
-    "01047116615",
 ];
 
 const HomeBanner: React.FC = () => {
