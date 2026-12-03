@@ -68,7 +68,7 @@ export default function DrawerDoorAdditionalPage() {
                                 updateItem({ door_construct: v === true });
                             }}
                         />
-                        <Label htmlFor="door-construct" className="text-[16px] text-gray-700">
+                        <Label htmlFor="door-construct" className="text-body text-gray-700">
                             시공도 필요해요
                         </Label>
                     </div>

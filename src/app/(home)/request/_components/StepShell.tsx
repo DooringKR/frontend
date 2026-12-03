@@ -126,7 +126,7 @@ export default function StepShell({
         subtitle={subtitle}
         aside={
           titleError && (
-            <span role="alert" className="shrink-0 text-[14px] font-600 text-destructive">
+            <span role="alert" className="shrink-0 text-label font-600 text-destructive">
               {titleError}
             </span>
           )

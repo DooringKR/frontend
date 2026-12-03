@@ -11,7 +11,7 @@ function ImageCard({ images, title = "첨부된 이미지" }: { images: File[]; 
   if (photos.length === 0) return null;
   return (
     <div className="rounded-[12px] border border-border bg-background p-4">
-      <h3 className="mb-3 text-[14px] font-500 text-gray-900">{title}</h3>
+      <h3 className="mb-3 text-label font-500 text-gray-900">{title}</h3>
       <PhotoThumbs photos={photos} />
     </div>
   );

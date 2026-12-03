@@ -16,13 +16,13 @@ import { cn } from "@/lib/utils";
 export function Loading({ variant = "page", label, className }: { variant?: "page" | "inline"; label?: string; className?: string }) {
   if (variant === "inline")
     return (
-      <span className={cn("inline-flex items-center gap-1.5 text-[14px] text-gray-500", className)} role="status">
+      <span className={cn("inline-flex items-center gap-1.5 text-label text-gray-500", className)} role="status">
         <Loader2 className="size-4 animate-spin" />
         {label ?? "불러오는 중"}
       </span>
     );
   return (
-    <div className={cn("flex min-h-[40vh] flex-col items-center justify-center gap-2 text-[14px] text-gray-500", className)} role="status">
+    <div className={cn("flex min-h-[40vh] flex-col items-center justify-center gap-2 text-label text-gray-500", className)} role="status">
       <Loader2 className="size-6 animate-spin text-gray-400" />
       {label ?? "불러오는 중"}
     </div>
@@ -50,7 +50,7 @@ export function EmptyState({
 }) {
   return (
     <div className={cn("flex flex-col items-center justify-center gap-4 py-16 text-center", className)}>
-      <p className="text-[15px] text-gray-500">{text}</p>
+      <p className="text-body-sm text-gray-500">{text}</p>
       {action && (
         <Button variant="outline" size="md" onClick={action.onClick}>
           {action.label}
@@ -62,7 +62,7 @@ export function EmptyState({
 
 export function ErrorBanner({ text, onRetry, className }: { text: string; onRetry?: () => void; className?: string }) {
   return (
-    <div role="alert" className={cn("flex items-center justify-between gap-3 rounded-[12px] bg-red-50 px-4 py-3 text-[14px] text-red-600", className)}>
+    <div role="alert" className={cn("flex items-center justify-between gap-3 rounded-[12px] bg-red-50 px-4 py-3 text-label text-red-600", className)}>
       <span className="min-w-0">{text}</span>
       {onRetry && (
         <Button variant="ghost" size="sm" className="shrink-0 text-red-600" onClick={onRetry}>

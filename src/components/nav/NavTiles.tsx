@@ -38,8 +38,8 @@ export default function NavTiles({ items, className }: { items: NavTile[]; class
               ) : (
                 <span className="grid aspect-square w-full place-content-center">{t.image}</span>
               ))}
-            <span className={cn("text-[16px] font-600", t.disabled ? "" : "text-gray-800")}>{t.label}</span>
-            {t.description && <span className="text-[14px] text-gray-500">{t.description}</span>}
+            <span className={cn("text-body font-600", t.disabled ? "" : "text-gray-800")}>{t.label}</span>
+            {t.description && <span className="text-label text-gray-500">{t.description}</span>}
           </>
         );
         return t.href && !t.disabled ? (

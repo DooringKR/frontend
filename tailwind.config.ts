@@ -1,7 +1,10 @@
 import type { Config } from "tailwindcss";
 import animate from "tailwindcss-animate";
+import design from "dooring-design/tailwind3";
 
 const config: Config = {
+  // 글자 크기 = dooring-design 단계(text-caption … text-title). 값은 패키지 tokens.css 한 곳.
+  presets: [design],
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",

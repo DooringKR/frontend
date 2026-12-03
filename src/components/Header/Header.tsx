@@ -9,7 +9,7 @@ interface HeaderProps {
 }
 
 function Header({ title, subtitle, size = "Large", aside }: HeaderProps) {
-  const titleClass = size === "Large" ? "text-[26px] font-bold" : "text-[23px] font-700"; // 크기별 클래스 설정
+  const titleClass = size === "Large" ? "text-title font-bold" : "text-heading-lg font-700"; // 크기별 클래스 설정
 
   return (
     <header className="flex flex-col items-start gap-[8px] px-[20px] pt-[20px]">
@@ -17,7 +17,7 @@ function Header({ title, subtitle, size = "Large", aside }: HeaderProps) {
         <h1 className={`${titleClass} text-left`}>{title}</h1>
         {aside}
       </div>
-      <h2 className="text-[17px] font-normal text-gray-500">{subtitle}</h2>
+      <h2 className="text-body-lg font-normal text-gray-500">{subtitle}</h2>
     </header>
   );
 }

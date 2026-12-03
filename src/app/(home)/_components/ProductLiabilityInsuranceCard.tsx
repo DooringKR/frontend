@@ -21,7 +21,7 @@ export default function ProductLiabilityInsuranceCard() {
                 </div>
                 {/* text area */}
                 <div className='flex flex-col'>
-                    <div className='text-[16px]/[22px] font-500 text-gray-700'>생산물배상책임보험(PL) 자체 가입 </div>
+                    <div className='text-body font-500 text-gray-700'>생산물배상책임보험(PL) 자체 가입 </div>
                     <svg xmlns="http://www.w3.org/2000/svg" width="106" height="12" viewBox="0 0 106 12" fill="none">
                         <g clipPath="url(#clip0_3170_15722)">
                             <mask id="mask0_3170_15722" style={{ maskType: 'luminance' }} maskUnits="userSpaceOnUse" x="0" y="0" width="106" height="12">

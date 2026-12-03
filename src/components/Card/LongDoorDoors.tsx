@@ -18,7 +18,7 @@ export default function LongDoorDoors({ doors, className }: { doors?: Door[]; cl
   if (!doors?.length) return null;
   return (
     <Collapsible className={cn("border-t border-gray-100", className)}>
-      <CollapsibleTrigger className="group flex w-full items-center justify-between py-3 text-[14px] font-600 text-gray-800">
+      <CollapsibleTrigger className="group flex w-full items-center justify-between py-3 text-label font-600 text-gray-800">
         개별 문 정보 ({doors.length}개)
         <ChevronDown className="size-5 text-gray-400 transition-transform group-data-[state=open]:rotate-180" />
       </CollapsibleTrigger>
@@ -27,7 +27,7 @@ export default function LongDoorDoors({ doors, className }: { doors?: Door[]; cl
           const hinge = (door.hinge ?? []) as (number | null)[];
           const unknown = hinge.length === 1 && hinge[0] == null;
           return (
-            <div key={door.id || idx} className="rounded-[12px] bg-gray-50 p-3 text-[14px] text-gray-700">
+            <div key={door.id || idx} className="rounded-[12px] bg-gray-50 p-3 text-label text-gray-700">
               <div className="mb-1 font-600 text-gray-800">{idx + 1}번 문</div>
               <div>가로 길이: {door.door_width ? `${door.door_width.toLocaleString()}mm` : "미입력"}</div>
               <div>높이: {door.door_height ? `${door.door_height.toLocaleString()}mm` : "미입력"}</div>

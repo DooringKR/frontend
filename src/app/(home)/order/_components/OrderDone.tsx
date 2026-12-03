@@ -68,7 +68,7 @@ export function RecentOrderGate({ recentOrder }: { recentOrder: Any }) {
 export function Step({ n, title, children }: { n: number; title: React.ReactNode; children?: React.ReactNode }) {
   return (
     <div>
-      <div className="flex items-center gap-3 text-[17px] font-600 text-gray-800">
+      <div className="flex items-center gap-3 text-body-lg font-600 text-gray-800">
         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-200 text-gray-500">{n}</div>
         <div>{title}</div>
       </div>
@@ -87,7 +87,7 @@ export function KakaoChannelLink() {
     <a href={KAKAO_CHANNEL} target="_blank" rel="noopener noreferrer" className="flex w-full gap-2 py-[10px]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/icons/kakaoTalk.svg" alt="카카오톡 아이콘" />
-      <span className="text-[17px] font-600">카카오톡 채널 바로가기</span>
+      <span className="text-body-lg font-600">카카오톡 채널 바로가기</span>
     </a>
   );
 }
@@ -99,21 +99,21 @@ export function BankAccountBox() {
   return (
     <div className="flex w-[291px] flex-col gap-5 rounded-xl border border-gray-200 p-4 pb-7 font-400 text-gray-400">
       <div className="flex flex-col">
-        <span className="text-sm font-500">예상 금액 바탕으로 견적서 송부 예정</span>
-        <span className="text-xl font-600 text-red-500">견적서 확인 후 송금해주세요</span>
+        <span className="text-label font-500">예상 금액 바탕으로 견적서 송부 예정</span>
+        <span className="text-heading font-600 text-red-500">견적서 확인 후 송금해주세요</span>
       </div>
       <div className="flex items-center justify-between">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/icons/bank.svg" alt="IBK기업은행 로고" className="h-7 w-7 justify-start" />
         <div className="flex flex-col items-start">
-          <span className="text-[17px] font-500 text-gray-600">{account}</span>
-          <span className="text-sm font-500">{bank}</span>
+          <span className="text-body-lg font-500 text-gray-600">{account}</span>
+          <span className="text-label font-500">{bank}</span>
         </div>
         <Button variant="inverse" size="sm" onClick={() => copy.run("account", BANK_ACCOUNT)}>
           {copy.copied === "account" ? "복사됨" : "복사"}
         </Button>
       </div>
-      {copy.failed && <p className="select-all text-[14px] text-gray-600">{copy.failed}</p>}
+      {copy.failed && <p className="select-all text-label text-gray-600">{copy.failed}</p>}
     </div>
   );
 }
@@ -127,9 +127,9 @@ export function OrderDetails({ orderItems, children }: { orderItems: Any[]; chil
           <span className="font-semibold">주문내역 확인</span>
           <ChevronDown className="size-5 text-gray-500 transition-transform group-data-[state=open]:rotate-180" />
         </CollapsibleTrigger>
-        <CollapsibleContent className="mt-2 rounded-xl bg-white p-5 text-sm">
+        <CollapsibleContent className="mt-2 rounded-xl bg-white p-5 text-label">
           <div className="mb-5 flex justify-between">
-            <span className="text-[17px] font-600">주문 상품</span>
+            <span className="text-body-lg font-600">주문 상품</span>
           </div>
           <div className="flex flex-col gap-5 border-b border-gray-200 pb-3">
             {orderItems.map((item, i) => {

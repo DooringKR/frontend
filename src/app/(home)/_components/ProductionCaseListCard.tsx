@@ -19,8 +19,8 @@ export default function ProductionCaseListCard() {
     return (
         <div className="px-5 py-[40px] flex flex-col gap-3">
             <div className="flex flex-col gap-1">
-                <div className="text-[20px]/[28px] font-700 text-gray-800">실제 제작 사례</div>
-                <div className="text-[16px]/[22px] font-400 text-gray-500">고객 사례 레퍼런스를 확인해보세요.</div>
+                <div className="text-heading font-700 text-gray-800">실제 제작 사례</div>
+                <div className="text-body font-400 text-gray-500">고객 사례 레퍼런스를 확인해보세요.</div>
             </div>
             <div className="grid grid-cols-2 gap-4">
                 {CASES.map((c) => (

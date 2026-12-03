@@ -131,7 +131,7 @@ export default function DevLoginPage() {
                 <div className="absolute inset-0 opacity-20">
                     <div className="grid grid-cols-10 gap-1 p-4">
                         {matrixChars.map((char, index) => (
-                            <div key={index} className="text-xs animate-pulse">
+                            <div key={index} className="text-caption animate-pulse">
                                 {char}
                             </div>
                         ))}
@@ -153,10 +153,10 @@ export default function DevLoginPage() {
                         <div className="text-6xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-blue-500 to-purple-600 animate-pulse">
                             SYSTEM ACCESS
                         </div>
-                        <div className="text-green-400 text-lg font-mono">
+                        <div className="text-green-400 text-heading font-mono">
                             [AUTHENTICATION SUCCESSFUL]
                         </div>
-                        <div className="text-green-500 text-sm mt-2">
+                        <div className="text-green-500 text-label mt-2">
                             Welcome, Developer
                         </div>
                     </div>
@@ -167,9 +167,9 @@ export default function DevLoginPage() {
                             href="/dev/environment"
                             className="group relative bg-black/50 border-2 border-green-500/50 rounded-lg p-6 hover:border-green-400 hover:shadow-lg hover:shadow-green-500/25 transition-all duration-300"
                         >
-                            <div className="text-green-400 text-2xl mb-2">🔍</div>
-                            <div className="text-white font-bold text-lg mb-2">ENVIRONMENT</div>
-                            <div className="text-green-500 text-sm">System Information</div>
+                            <div className="text-green-400 text-heading-lg mb-2">🔍</div>
+                            <div className="text-white font-bold text-heading mb-2">ENVIRONMENT</div>
+                            <div className="text-green-500 text-label">System Information</div>
                             <div className="absolute inset-0 bg-gradient-to-r from-green-500/0 to-green-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg"></div>
                         </Link>
 
@@ -177,9 +177,9 @@ export default function DevLoginPage() {
                             href="/"
                             className="group relative bg-black/50 border-2 border-gray-500/50 rounded-lg p-6 hover:border-gray-400 hover:shadow-lg hover:shadow-gray-500/25 transition-all duration-300"
                         >
-                            <div className="text-gray-400 text-2xl mb-2">🏠</div>
-                            <div className="text-white font-bold text-lg mb-2">EXIT</div>
-                            <div className="text-gray-500 text-sm">Return to Main</div>
+                            <div className="text-gray-400 text-heading-lg mb-2">🏠</div>
+                            <div className="text-white font-bold text-heading mb-2">EXIT</div>
+                            <div className="text-gray-500 text-label">Return to Main</div>
                             <div className="absolute inset-0 bg-gradient-to-r from-gray-500/0 to-gray-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg"></div>
                         </Link>
                     </div>
@@ -191,9 +191,9 @@ export default function DevLoginPage() {
                                 <div className="w-3 h-3 bg-red-500 rounded-full"></div>
                                 <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
                                 <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                                <div className="text-green-400 text-sm ml-4">developer@dooring:~$</div>
+                                <div className="text-green-400 text-label ml-4">developer@dooring:~$</div>
                             </div>
-                            <div className="text-green-400 text-sm font-mono">
+                            <div className="text-green-400 text-label font-mono">
                                 <div>Status: <span className="text-green-500">ONLINE</span></div>
                                 <div>Access Level: <span className="text-yellow-500">ADMIN</span></div>
                                 <div>Session: <span className="text-blue-500">ACTIVE</span></div>
@@ -212,7 +212,7 @@ export default function DevLoginPage() {
             <div className="absolute inset-0 opacity-20">
                 <div className="grid grid-cols-10 gap-1 p-4">
                     {matrixChars.map((char, index) => (
-                        <div key={index} className="text-xs animate-pulse">
+                        <div key={index} className="text-caption animate-pulse">
                             {char}
                         </div>
                     ))}
@@ -234,10 +234,10 @@ export default function DevLoginPage() {
                     {/* <div className="text-4xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-blue-500 to-purple-600 animate-pulse">
                         {glitchText}
                     </div> */}
-                    <div className="text-green-400 text-lg font-mono mb-2">
+                    <div className="text-green-400 text-heading font-mono mb-2">
                         [SECURE TERMINAL]
                     </div>
-                    <div className="text-green-500 text-sm">
+                    <div className="text-green-500 text-label">
                         Restricted Access - Authorized Personnel Only
                     </div>
                 </div>
@@ -250,7 +250,7 @@ export default function DevLoginPage() {
                             <div className="w-3 h-3 bg-red-500 rounded-full"></div>
                             <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
                             <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                            <div className="text-green-400 text-sm ml-4">login@dooring:~$</div>
+                            <div className="text-green-400 text-label ml-4">login@dooring:~$</div>
                         </div>
 
                         {/* 로그인 폼 */}
@@ -262,7 +262,7 @@ export default function DevLoginPage() {
                             }}
                         >
                             <div>
-                                <label className="block text-green-400 text-sm font-mono mb-2">
+                                <label className="block text-green-400 text-label font-mono mb-2">
                                     PASSWORD:
                                 </label>
                                 <input
@@ -278,7 +278,7 @@ export default function DevLoginPage() {
                             </div>
 
                             {login.error && (
-                                <div role="alert" className="text-red-400 text-sm font-mono text-center bg-red-900/20 border border-red-500/50 rounded px-4 py-2">
+                                <div role="alert" className="text-red-400 text-label font-mono text-center bg-red-900/20 border border-red-500/50 rounded px-4 py-2">
                                     [ERROR] {login.error}
                                 </div>
                             )}
@@ -304,7 +304,7 @@ export default function DevLoginPage() {
 
                         {/* 터미널 푸터 */}
                         <div className="mt-6 pt-4 border-t border-green-500/30">
-                            <div className="text-green-500 text-xs font-mono">
+                            <div className="text-green-500 text-caption font-mono">
                                 <div>System: Dooring Development Terminal</div>
                                 <div>Version: 2.0.24</div>
                                 <div>Access Level: Restricted</div>
@@ -316,15 +316,15 @@ export default function DevLoginPage() {
 
                 {/* 하단 상태 정보 */}
                 <div className="mt-12 text-center">
-                    <div className="text-green-500 text-sm font-mono">
+                    <div className="text-green-500 text-label font-mono">
                         <div className="mb-2">[WARNING] Unauthorized access is prohibited</div>
-                        <div className="text-xs text-gray-500 mb-2">
+                        <div className="text-caption text-gray-500 mb-2">
                             All activities are monitored and logged
                         </div>
-                        <div className="text-xs text-yellow-500 mb-1">
+                        <div className="text-caption text-yellow-500 mb-1">
                             Auto-login with developer account if not authenticated
                         </div>
-                        <div className="text-xs text-blue-400">
+                        <div className="text-caption text-blue-400">
                             Dev Account: {DEV_EMAIL}
                         </div>
                     </div>

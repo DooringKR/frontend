@@ -58,18 +58,18 @@ const PriceSummaryCard: React.FC<PriceSummaryCardProps> = ({
   if (!ready)
     return (
       <div className="flex flex-col gap-3 py-5">
-        <div className="text-xl font-600 text-gray-800">예상 주문금액을 확인해주세요</div>
+        <div className="text-heading font-600 text-gray-800">예상 주문금액을 확인해주세요</div>
         <ListSkeleton rows={1} />
       </div>
     );
 
   return (
     <div className="flex flex-col gap-3 py-5">
-      <div className="text-xl font-600 text-gray-800">
+      <div className="text-heading font-600 text-gray-800">
         예상 주문금액을 확인해주세요
       </div>
       <div className="flex w-full flex-col gap-3 rounded-2xl border-2 border-gray-200 p-5">
-        <div className="flex justify-between text-[17px] font-600 text-gray-800">
+        <div className="flex justify-between text-body-lg font-600 text-gray-800">
           <span>예상 주문금액</span>
           <span>
             {onlyExtraPriceItems
@@ -82,7 +82,7 @@ const PriceSummaryCard: React.FC<PriceSummaryCardProps> = ({
           </span>
         </div>
         {page === CHECK_ORDER_PAGE ? (
-          <p className="text-[15px] font-400 text-gray-500">
+          <p className="text-body-sm font-400 text-gray-500">
             주문 이후에 전화로 정확한 견적을 알려드려요.
           </p>
         ) : (
@@ -90,7 +90,7 @@ const PriceSummaryCard: React.FC<PriceSummaryCardProps> = ({
         )}
 
         <Separator className="h-[2px]" />
-        <div className="flex flex-col gap-1 text-[15px] font-400 text-gray-500">
+        <div className="flex flex-col gap-1 text-body-sm font-400 text-gray-500">
           {Object.entries(groupedItems).flatMap(([category, items]) =>
             items.map((item, index) => {
               // label: just use the enum value (already 한글)
@@ -112,7 +112,7 @@ const PriceSummaryCard: React.FC<PriceSummaryCardProps> = ({
               return (
                 <div
                   key={`${category}-${index}`}
-                  className="mb-1 flex justify-between text-[15px] text-gray-500"
+                  className="mb-1 flex justify-between text-body-sm text-gray-500"
                 >
                   <span>{label}</span>
                   <span>{displayPrice}</span>

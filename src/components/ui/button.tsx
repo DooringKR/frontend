@@ -28,9 +28,9 @@ const buttonVariants = cva(
         kakao: "rounded-full bg-[#FEE600] text-black hover:bg-[#FEE600]/90 disabled:bg-[#FEE600]/60",
       },
       size: {
-        lg: "h-[50px] px-4 text-[17px] [&_svg]:size-5",
-        md: "h-10 px-3 text-[16px] [&_svg]:size-5",
-        sm: "h-8 rounded-[8px] px-3 text-[14px] [&_svg]:size-4",
+        lg: "h-[50px] px-4 text-body-lg [&_svg]:size-5",
+        md: "h-10 px-3 text-body [&_svg]:size-5",
+        sm: "h-8 rounded-[8px] px-3 text-label [&_svg]:size-4",
         icon: "size-10 [&_svg]:size-5",
       },
     },

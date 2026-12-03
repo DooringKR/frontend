@@ -28,10 +28,10 @@ const NumberInput = forwardRef<
       inputMode={decimal ? "decimal" : "numeric"}
       value={value ?? ""}
       onChange={(e) => onChange(e.target.value.replace(decimal ? /[^\d.]/g : /\D/g, ""))}
-      className={cn(unit && "pr-12", size === "sm" && "h-9 rounded-[10px] px-1 text-center text-[16px]", className)}
+      className={cn(unit && "pr-12", size === "sm" && "h-9 rounded-[10px] px-1 text-center text-body", className)}
       {...props}
     />
-    {unit && <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[17px] text-gray-400">{unit}</span>}
+    {unit && <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-body-lg text-gray-400">{unit}</span>}
   </div>
 ));
 NumberInput.displayName = "NumberInput";

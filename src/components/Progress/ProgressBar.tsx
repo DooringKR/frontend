@@ -9,7 +9,7 @@ export default function ProgressBar({ progress, className = "" }: { progress: Pr
   return (
     <div className={`fixed top-[60px] z-40 flex w-full max-w-[460px] items-center bg-white px-5 ${className}`}>
       <Progress value={progress} aria-label="진행" className="flex-1" />
-      <span className="w-12 pl-2 text-right text-[14px]/5 font-500 text-blue-600">{progress}%</span>
+      <span className="w-12 pl-2 text-right text-label font-500 text-blue-600">{progress}%</span>
     </div>
   );
 }

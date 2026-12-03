@@ -24,8 +24,8 @@ export default function FactoryOwnershipCard() {
                 </div>
                 {/* text area */}
                 <div className='flex flex-col'>
-                    <div className='text-[16px]/[22px] font-500 text-gray-700'>자체 공장 직영 보유</div>
-                    <div className='text-[14px]/[20px] font-400 text-blue-500'>원하는 주문 자체 처리 가능</div>
+                    <div className='text-body font-500 text-gray-700'>자체 공장 직영 보유</div>
+                    <div className='text-label font-400 text-blue-500'>원하는 주문 자체 처리 가능</div>
                 </div>
             </div>
         </div>

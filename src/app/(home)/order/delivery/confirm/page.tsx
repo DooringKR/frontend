@@ -34,8 +34,8 @@ export default function OrderConfirmPage() {
     <div className="flex min-h-screen flex-col">
       <div className="flex-1 overflow-y-auto pb-[100px]">
         <div className="flex flex-col px-5 pt-[60px]">
-          <p className="mb-2 text-[23px] font-700 text-gray-900">주문이 잘 접수되었어요</p>
-          <p className="text-[17px] font-400 text-gray-500">남은 단계를 확인해주세요.</p>
+          <p className="mb-2 text-heading-lg font-700 text-gray-900">주문이 잘 접수되었어요</p>
+          <p className="text-body-lg font-400 text-gray-500">남은 단계를 확인해주세요.</p>
           <div className="flex items-center justify-center py-10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icons/check-mark-green.svg" alt="체크 아이콘" className="h-24 w-24" />
@@ -71,16 +71,16 @@ export default function OrderConfirmPage() {
         </div>
         <OrderDetails orderItems={orderItems}>
           <div className="mb-2 mt-3 border-b border-gray-200 pb-3 text-gray-500">
-            <p className="mb-1 text-[17px] font-600 text-gray-800">배송일정</p>
+            <p className="mb-1 text-body-lg font-600 text-gray-800">배송일정</p>
             <p>{today ? "당일배송" : arrivalText(recentOrder)}</p>
           </div>
           <div className="my-4 border-b border-gray-200 pb-3 text-gray-500">
-            <p className="mb-1 text-[17px] font-600 text-gray-800">배송주소</p>
+            <p className="mb-1 text-body-lg font-600 text-gray-800">배송주소</p>
             <p>{recentOrder.road_address}</p>
             <p>{recentOrder.detail_address}</p>
           </div>
           <div className="my-4 border-b border-gray-200 pb-3 text-gray-500">
-            <p className="mb-1 text-[17px] font-600 text-gray-800">배송기사 요청사항</p>
+            <p className="mb-1 text-body-lg font-600 text-gray-800">배송기사 요청사항</p>
             {recentOrder.delivery_method === DeliveryMethod.OPEN_GATE && (
               <>
                 <p>공동현관으로 올라오세요</p>
@@ -97,7 +97,7 @@ export default function OrderConfirmPage() {
             )}
           </div>
           <div className="text-gray-500">
-            <p className="mb-1 text-[17px] font-600 text-gray-800">받는 분 휴대폰 번호</p>
+            <p className="mb-1 text-body-lg font-600 text-gray-800">받는 분 휴대폰 번호</p>
             <p>{phone}</p>
           </div>
         </OrderDetails>

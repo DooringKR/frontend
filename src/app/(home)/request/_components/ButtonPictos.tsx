@@ -14,7 +14,7 @@ export default function ButtonPictos({ slug, buttons, className }: { slug: Situa
       {buttons.map(b => (
         <span key={b} className="flex flex-col items-center gap-1">
           <Pictogram name={pictogramOf(slug, b)} />
-          <span className="break-keep text-center text-[12px] leading-4 font-500 text-gray-700">{BUTTON_SHORT[b] ?? b}</span>
+          <span className="break-keep text-center text-caption leading-4 font-500 text-gray-700">{BUTTON_SHORT[b] ?? b}</span>
         </span>
       ))}
     </span>

@@ -33,6 +33,7 @@
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "dooring-core-domain": "^1.0.64",
+    "dooring-design": "^0.1.0",
     "embla-carousel-react": "^8.6.0",
     "html2canvas": "^1.4.1",
     "jsdom": "^26.1.0",

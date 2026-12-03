@@ -16,8 +16,8 @@ export default function PickUpAddressCard({ compact }: { compact?: boolean }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/icons/map.svg" alt="지도 아이콘" />
           <div>
-            {!compact && <h1 className="text-[17px] font-600">픽업주소</h1>}
-            <h2 className={cn("max-w-[220px] break-keep leading-snug", compact ? "pr-3 text-[15px] font-400 text-gray-600" : "text-[17px] font-500")}>
+            {!compact && <h1 className="text-body-lg font-600">픽업주소</h1>}
+            <h2 className={cn("max-w-[220px] break-keep leading-snug", compact ? "pr-3 text-body-sm font-400 text-gray-600" : "text-body-lg font-500")}>
               {FACTORY_ADDRESS}
             </h2>
           </div>
@@ -26,7 +26,7 @@ export default function PickUpAddressCard({ compact }: { compact?: boolean }) {
           {copy.copied === "factory" ? "복사됨" : "복사"}
         </Button>
       </div>
-      {copy.failed && <p className="select-all text-[14px] text-gray-600">{copy.failed}</p>}
+      {copy.failed && <p className="select-all text-label text-gray-600">{copy.failed}</p>}
     </div>
   );
 }

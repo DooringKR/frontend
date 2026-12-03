@@ -320,14 +320,14 @@ const FlapDoorPreview: React.FC<FlapDoorPreviewProps> = ({
       {/* 상단: 가로 텍스트 (문 사각형 위, 좌측 2컬럼 영역 중앙) */}
       <div className="grid grid-cols-3 w-full">
         <div className="col-span-2 flex flex-col items-center justify-start">
-          <div className="text-center text-[17px]/[24px] font-500 text-gray-800">
+          <div className="text-center text-body-lg font-500 text-gray-800">
             {DoorWidth !== undefined && DoorWidth !== null && DoorWidth !== 0 ? (
-              <span className="text-[17px]/[24px]">{DoorWidth}mm</span>
+              <span className="text-body-lg">{DoorWidth}mm</span>
             ) : (
               <span className="text-gray-300">입력 필요</span>
             )}
           </div>
-          <div className="text-center text-[14px]/[20px] font-500 text-gray-400">가로</div>
+          <div className="text-center text-label font-500 text-gray-400">가로</div>
         </div>
         <div></div>
       </div>
@@ -338,14 +338,14 @@ const FlapDoorPreview: React.FC<FlapDoorPreviewProps> = ({
         <div className="col-span-2 flex items-start justify-center w-full">{DoorImage}</div>
         {/* 우측 1컬럼: 세로 텍스트 (문 사각형 오른쪽, 수직 중앙 정렬) */}
         <div className="flex flex-col items-center justify-center">
-          <div className="text-center text-[17px] font-500 text-gray-800">
+          <div className="text-center text-body-lg font-500 text-gray-800">
             {DoorHeight !== undefined && DoorHeight !== null && DoorHeight !== 0 ? (
               <span>{DoorHeight}mm</span>
             ) : (
               <span className="text-gray-300">입력 필요</span>
             )}
           </div>
-          <div className="text-center text-[14px] font-500 text-gray-400">세로</div>
+          <div className="text-center text-label font-500 text-gray-400">세로</div>
         </div>
       </div>
 
@@ -354,7 +354,7 @@ const FlapDoorPreview: React.FC<FlapDoorPreviewProps> = ({
         {boringNum !== null && Array.from({ length: boringNum }, (_, idx) => (
           <div key={idx} className="flex flex-row items-center gap-3">
             {/* 번호 표시 */}
-            <div className="flex h-5 w-5 items-center justify-center rounded bg-blue-500 text-[14px]/[20px] font-500 text-white">
+            <div className="flex h-5 w-5 items-center justify-center rounded bg-blue-500 text-label font-500 text-white">
               {idx + 1}
             </div>
             {/* 입력 필드 */}

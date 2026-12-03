@@ -98,7 +98,7 @@ export default function Page() {
         {/* 상황 고르기를 홈에 바로(QA 「랜딩페이지단계에서 첫 화면(상황입력)이 나오게」 2026-11-15) — 하나라도 고르면 밑에 주문하기.
             제목 모양·제목과 내용 간격은 홈의 다른 칸(실제 제작 사례)과 같게 */}
         <section className="flex flex-col gap-3 px-5">
-          <h2 className="text-[20px]/[28px] font-700 text-gray-800">어떤 상황인가요?</h2>
+          <h2 className="text-heading font-700 text-gray-800">어떤 상황인가요?</h2>
           <div className="flex flex-col gap-5">
             <SituationPicker />
             {nudgeUrgent && (

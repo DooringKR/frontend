@@ -149,8 +149,8 @@ export default function LongDoorReportPage() {
                 {doors.length > 0 && (
                     <Collapsible className="w-full overflow-hidden rounded-2xl border border-gray-200 bg-white">
                         <CollapsibleTrigger className="group flex w-full items-center justify-between px-4 py-3 transition-colors hover:bg-gray-50">
-                            <span className="text-[16px]/[22px] font-600 text-gray-800">문짝 개수</span>
-                            <span className="flex items-center gap-2 text-[16px]/[22px] font-600 text-gray-800">
+                            <span className="text-body font-600 text-gray-800">문짝 개수</span>
+                            <span className="flex items-center gap-2 text-body font-600 text-gray-800">
                                 {quantity}개
                                 <ChevronDown className="size-5 text-gray-400 transition-transform duration-200 group-data-[state=open]:rotate-180" />
                             </span>
@@ -159,7 +159,7 @@ export default function LongDoorReportPage() {
                         {/* 개별 문 정보 (펼쳐지는 부분) */}
                         <CollapsibleContent>
                             <div className="px-4 pb-4 pt-2 border-t border-gray-100">
-                                <div className="mb-3 text-[14px] font-600 text-gray-800">개별 문 정보</div>
+                                <div className="mb-3 text-label font-600 text-gray-800">개별 문 정보</div>
                                 <div className="space-y-2">
                                     {doors.map((door, idx) => {
                                         // 각 문의 단가 계산
@@ -183,7 +183,7 @@ export default function LongDoorReportPage() {
                                             : "미입력";
 
                                         return (
-                                            <div key={idx} className="rounded-lg bg-gray-50 p-3 text-[12px] font-400 text-gray-700">
+                                            <div key={idx} className="rounded-lg bg-gray-50 p-3 text-caption font-400 text-gray-700">
                                                 <div className="mb-1 font-600 text-gray-800">{idx + 1}번 문</div>
                                                 <div>가로 길이: {door.door_width ? `${door.door_width}mm` : "미입력"}</div>
                                                 <div>높이: {item?.door_height ? `${item.door_height}mm` : "미입력"}</div>
@@ -209,8 +209,8 @@ export default function LongDoorReportPage() {
 
                 {item?.door_construct && (
                     <div className="flex items-center justify-between rounded-[16px] bg-gray-50 px-5 py-4">
-                        <span className="text-[16px]/[22px] font-500 text-gray-500">시공비</span>
-                        <span className="text-[16px]/[28px] font-600 text-gray-800">+{LONG_DOOR_CONSTRUCT_PRICE.toLocaleString()}원</span>
+                        <span className="text-body font-500 text-gray-500">시공비</span>
+                        <span className="text-body font-600 text-gray-800">+{LONG_DOOR_CONSTRUCT_PRICE.toLocaleString()}원</span>
                     </div>
                 )}
 

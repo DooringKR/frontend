@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
  * 상태 띠(옛 Chip) — 색 5가지 × 세기 2가지. 상태 글자·색은 쓰는 곳의 표 하나에서 정한다.
  */
 const badgeVariants = cva(
-  "inline-flex items-center justify-center rounded-[8px] px-[6px] py-[2px] text-[14px]/[20px] font-500",
+  "inline-flex items-center justify-center rounded-[8px] px-[6px] py-[2px] text-label font-500",
   {
     variants: {
       color: {

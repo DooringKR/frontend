@@ -96,7 +96,7 @@ export default function FinishColorPage() {
                     />
                 </Field>
             </Sheet>
-            <BottomBar top={picked && <p className="mb-3 text-center text-[16px] font-500 text-primary">{formatColor(picked)} 선택됨</p>}>
+            <BottomBar top={picked && <p className="mb-3 text-center text-body font-500 text-primary">{formatColor(picked)} 선택됨</p>}>
                 <Button
                     onClick={() => {
                         if (!req.check()) return;

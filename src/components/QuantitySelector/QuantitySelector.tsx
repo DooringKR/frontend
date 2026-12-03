@@ -39,7 +39,7 @@ export default function QuantitySelector({
       >
         {trash ? <Trash2 className="size-5 text-gray-500" /> : <Minus className="size-5" />}
       </button>
-      <span className="grid h-10 w-8 place-content-center border-y border-input text-[16px] font-500 text-gray-700" aria-live="polite">
+      <span className="grid h-10 w-8 place-content-center border-y border-input text-body font-500 text-gray-700" aria-live="polite">
         {quantity}
       </span>
       <button type="button" className={cn(cell, "rounded-r-[10px] border-r")} disabled={disabled || (max != null && quantity >= max)} onClick={onIncrease} aria-label="수량 증가">

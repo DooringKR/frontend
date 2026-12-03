@@ -374,7 +374,7 @@ const NormalDoorPreview: React.FC<NormalDoorPreviewProps> = ({
           {DoorWidth !== undefined && DoorWidth !== null && DoorWidth !== 0 && (
             <div className="flex items-center gap-2">
               <Badge color="gray">가로</Badge>
-              <div className="text-[17px]">
+              <div className="text-body-lg">
                 <span className="font-500 text-gray-800">{DoorWidth}</span>
               </div>
             </div>
@@ -382,7 +382,7 @@ const NormalDoorPreview: React.FC<NormalDoorPreviewProps> = ({
           {DoorHeight !== undefined && DoorHeight !== null && DoorHeight !== 0 && (
             <div className="flex items-center gap-2">
               <Badge color="gray">세로</Badge>
-              <div className="text-[17px]">
+              <div className="text-body-lg">
                 <span className="font-500 text-gray-800">{DoorHeight}</span>
               </div>
             </div>

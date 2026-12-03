@@ -22,8 +22,8 @@ export default function BehaviorsPage() {
   const raw = counted.reduce((s, r) => s + r.raw, 0);
   return (
     <div className="flex flex-col pb-20">
-      <h1 className="px-5 pt-8 text-[22px] font-700 text-gray-900">동작 목록</h1>
-      <p className="px-5 pt-1 text-[14px] text-gray-500">
+      <h1 className="px-5 pt-8 text-heading-lg font-700 text-gray-900">동작 목록</h1>
+      <p className="px-5 pt-1 text-label text-gray-500">
         컴포넌트 {comp} · 직접 {raw} · {Math.round((comp / Math.max(1, comp + raw)) * 100)}% · 셈 {coverage.at.slice(0, 16).replace("T", " ")} ·{" "}
         <Link href="/dev/design" className="text-primary underline">
           견본
@@ -31,7 +31,7 @@ export default function BehaviorsPage() {
       </p>
       {cats.map((c) => (
         <section key={c} className="px-5 pt-6">
-          <h2 className="pb-2 text-[14px] font-600 text-gray-500">{c}</h2>
+          <h2 className="pb-2 text-label font-600 text-gray-500">{c}</h2>
           <div className="flex flex-col divide-y divide-gray-100 rounded-[12px] border border-border">
             {BEHAVIORS.filter((b) => b.category === c).map((b) => {
               const r = byId.get(b.id);
@@ -39,8 +39,8 @@ export default function BehaviorsPage() {
                 <Collapsible key={b.id} className="px-4 py-3">
                   <CollapsibleTrigger className="flex w-full items-start justify-between gap-3 text-left">
                     <span className="flex min-w-0 flex-col gap-0.5">
-                      <span className="text-[15px] font-600 text-gray-800">{b.name}</span>
-                      <span className="text-[12px] text-gray-500">{b.component}</span>
+                      <span className="text-body-sm font-600 text-gray-800">{b.name}</span>
+                      <span className="text-caption text-gray-500">{b.component}</span>
                     </span>
                     {r?.single ? (
                       <Badge color="gray">한 화면</Badge>
@@ -51,7 +51,7 @@ export default function BehaviorsPage() {
                       </span>
                     )}
                   </CollapsibleTrigger>
-                  <CollapsibleContent className="pt-2 text-[14px] text-gray-600">
+                  <CollapsibleContent className="pt-2 text-label text-gray-600">
                     <p>{b.rule}</p>
                     {!!r?.rawWhere.length && (
                       <ul className="mt-1 list-disc pl-4 text-gray-500">

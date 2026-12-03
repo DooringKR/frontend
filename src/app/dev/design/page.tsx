@@ -40,7 +40,7 @@ import { ChevronDown } from "lucide-react";
 function Spec({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section data-behavior={id} className="flex flex-col gap-3 border-b border-gray-100 px-5 py-6">
-      <h2 className="text-[14px] font-600 text-gray-500">
+      <h2 className="text-label font-600 text-gray-500">
         {title} <span className="font-400 text-gray-400">· {id}</span>
       </h2>
       {children}
@@ -76,8 +76,8 @@ export default function DesignPage() {
 
   return (
     <div className="flex flex-col pb-[140px]">
-      <h1 className="px-5 pt-8 text-[22px] font-700 text-gray-900">디자인 견본</h1>
-      <p className="px-5 pt-1 text-[14px] text-gray-500">동작마다 컴포넌트 하나 · shadcn</p>
+      <h1 className="px-5 pt-8 text-heading-lg font-700 text-gray-900">디자인 견본</h1>
+      <p className="px-5 pt-1 text-label text-gray-500">동작마다 컴포넌트 하나 · shadcn</p>
 
       <Spec id="button" title="버튼">
         <div className="grid grid-cols-2 gap-2">
@@ -171,7 +171,7 @@ export default function DesignPage() {
       <Spec id="pictogram" title="선택지 그림 — 강조할 부분만 파랑(scripts/pictograms)">
         <div className="grid grid-cols-6 gap-3">
           {(Object.keys(PICTOGRAMS) as PictogramName[]).map((n) => (
-            <div key={n} className="flex flex-col items-center gap-1 text-[11px] text-gray-400">
+            <div key={n} className="flex flex-col items-center gap-1 text-caption text-gray-400">
               <Pictogram name={n} />
               {n}
             </div>
@@ -191,7 +191,7 @@ export default function DesignPage() {
       <Spec id="checkbox" title="체크박스 · 켜기·끄기">
         <div className="flex items-center gap-2">
           <Checkbox id="agree" checked={agree} onCheckedChange={(v) => setAgree(v === true)} />
-          <Label htmlFor="agree" className="text-[16px] text-gray-700">
+          <Label htmlFor="agree" className="text-body text-gray-700">
             개인정보 수집·이용 동의
           </Label>
         </div>
@@ -270,11 +270,11 @@ export default function DesignPage() {
 
       <Spec id="accordion" title="접기·펼치기">
         <Collapsible open={fold} onOpenChange={setFold} className="rounded-[12px] border border-border px-4 py-3">
-          <CollapsibleTrigger className="flex w-full items-center justify-between text-[16px] font-600 text-gray-800">
+          <CollapsibleTrigger className="flex w-full items-center justify-between text-body font-600 text-gray-800">
             주문 상품 3개
             <ChevronDown className={`size-5 text-gray-400 transition-transform ${fold ? "rotate-180" : ""}`} />
           </CollapsibleTrigger>
-          <CollapsibleContent className="pt-2 text-[14px] text-gray-600">문짝 2 · 부분장 1</CollapsibleContent>
+          <CollapsibleContent className="pt-2 text-label text-gray-600">문짝 2 · 부분장 1</CollapsibleContent>
         </Collapsible>
       </Spec>
 
@@ -287,7 +287,7 @@ export default function DesignPage() {
             <a href="tel:0315284002">전화 걸기</a>
           </Button>
         </div>
-        {copy.failed && <p className="text-[14px] text-gray-600">{copy.failed}</p>}
+        {copy.failed && <p className="text-label text-gray-600">{copy.failed}</p>}
       </Spec>
 
       <Spec id="navrow" title="눌러서 이동">
@@ -309,7 +309,7 @@ export default function DesignPage() {
 
       <Spec id="bottombar" title="아래 고정 버튼 칸">
         <div className="-mx-5">
-          <BottomBar className="!static" aside={<span className="flex flex-col"><span className="text-[17px] font-600 text-gray-700">합계 120,000원</span><span className="text-[14px] text-gray-400">배송비 별도</span></span>}>
+          <BottomBar className="!static" aside={<span className="flex flex-col"><span className="text-body-lg font-600 text-gray-700">합계 120,000원</span><span className="text-label text-gray-400">배송비 별도</span></span>}>
             <Button>장바구니 담기</Button>
           </BottomBar>
         </div>

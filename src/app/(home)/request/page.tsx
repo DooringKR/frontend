@@ -287,7 +287,7 @@ export default function RequestStartPage() {
               // 아니요·다음 → 품목 고르기, 네 → 바로키친 상담 폼(새 탭). 「아니요」가 위(2026-11-23 사용자)
               <CarouselItem key="fullset" className="flex flex-col gap-3 px-5">
                 {/* 설명은 장 안에(제목 밑 부제 대신 — 점 줄 자리 고정), 글자는 Header 부제와 같게 */}
-                <p className="text-[17px] text-gray-500">{FULLSET.description}</p>
+                <p className="text-body-lg text-gray-500">{FULLSET.description}</p>
                 {/* 풀세트 ✕ · 일부 가구 ○ 그림 — 설명과 선택지 사이(2026-11-23 사용자 그림 그대로) */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={FULLSET.image} alt="주방 전체를 새로 하는 풀세트는 ✕, 일부 가구만 바꾸는 경우는 ○" width={1005} height={603} className="mb-2 h-auto w-full" />

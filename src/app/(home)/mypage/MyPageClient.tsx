@@ -73,7 +73,7 @@ function MyPageClient() {
               <img src={"/icons/human.svg"} alt="사람 얼굴 아이콘" className="h-10 w-10" />
             </div>
           </div>
-          <div className="text-[17px] font-500">
+          <div className="text-body-lg font-500">
             <div className="flex justify-between py-[10px]">
               <h3 className="text-gray-700">휴대폰 번호</h3>
               <h3 className="text-gray-500">{formatPhoneNumber(bizClient.phone_number)}</h3>
@@ -87,7 +87,7 @@ function MyPageClient() {
       </div>
       <div className="h-5 bg-gray-50"></div>
 
-      <div className="p-5 text-[17px] font-500 text-gray-700">
+      <div className="p-5 text-body-lg font-500 text-gray-700">
         <Link
           href="https://witty-sundae-3d1.notion.site/305b6a70ff3980a5b2a2ffb5f4694b89"
           target="_blank"

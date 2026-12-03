@@ -54,7 +54,7 @@ export default function DeliveryRequestClientPage() {
     <div className="flex min-h-screen flex-col bg-white pb-5 pt-[60px]">
       <TopNavigator backTo="/order/delivery" />
       <div className="flex-1 overflow-y-auto bg-white px-5 pb-36">
-        <h1 className="mt-5 text-[23px] font-700">배송 시 요청사항</h1>
+        <h1 className="mt-5 text-heading-lg font-700">배송 시 요청사항</h1>
         <Field className="mt-5" fieldRef={req.ref("method")} error={req.error("method")}>
           <Choose aria-label="배송 시 요청사항" value={method} onChange={setMethod} options={OPTIONS} />
           {method === DeliveryMethod.OPEN_GATE && (

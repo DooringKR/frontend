@@ -27,12 +27,12 @@ export const OrderCard = ({ orderWithItems }: OrderCardProps) => {
                 <span className="flex flex-col gap-2">
                     {/* 픽업 정보 (차량 타입) · 배송 정보 (주소) */}
                     {order instanceof PickUpOrder && (
-                        <span className="text-[16px]/[24px] font-500 text-gray-700">
+                        <span className="text-body font-500 text-gray-700">
                             차량: {order.vehicle_type_direct_input || order.vehicle_type || "미지정"}
                         </span>
                     )}
                     {order instanceof DeliveryOrder && (
-                        <span className="text-[16px]/[24px] font-500 text-gray-700">
+                        <span className="text-body font-500 text-gray-700">
                             배송지: {order.road_address} {order.detail_address}
                         </span>
                     )}
@@ -41,7 +41,7 @@ export const OrderCard = ({ orderWithItems }: OrderCardProps) => {
                     )}
                     <span className="flex items-center justify-between">
                         <Badge color="gray">총 상품 수 | {orderItems.length}개</Badge>
-                        <span className="text-[20px]/[28px] font-600 text-blue-500">{formatPrice(order.order_price)}원</span>
+                        <span className="text-heading font-600 text-blue-500">{formatPrice(order.order_price)}원</span>
                     </span>
                 </span>
             }

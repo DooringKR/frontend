@@ -62,7 +62,7 @@ export default function StepRow({
             >
               <span
                 className={cn(
-                  "flex size-[22px] items-center justify-center rounded-full border-[1.5px] bg-white text-[12px] font-700",
+                  "flex size-[22px] items-center justify-center rounded-full border-[1.5px] bg-white text-caption font-700",
                   red
                     ? "border-destructive bg-red-50 text-destructive"
                     : done[x.key]
@@ -79,7 +79,7 @@ export default function StepRow({
               </span>
               <span
                 className={cn(
-                  "text-[12px] leading-4",
+                  "text-caption leading-4",
                   red ? "font-700 text-destructive" : here ? "font-700 text-primary" : locked ? "font-500 text-gray-300" : "font-500 text-gray-700",
                 )}
               >

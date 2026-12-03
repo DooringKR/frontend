@@ -28,6 +28,6 @@ export default function CurrentTime({ textColor }: CurrentTimeProps) {
   }, []);
 
   return (
-    <div className={`text-[17px] font-600 ${textColor ? textColor : `text-blue-500`}`}>{time}</div>
+    <div className={`text-body-lg font-600 ${textColor ? textColor : `text-blue-500`}`}>{time}</div>
   );
 }

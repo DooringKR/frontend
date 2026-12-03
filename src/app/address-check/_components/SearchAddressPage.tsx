@@ -61,13 +61,13 @@ function Page() {
   return (
     <div className="flex flex-col gap-5 p-4 pb-[120px] pt-[76px]">
       <TopNavigator />
-      <h1 className="text-2xl font-semibold">
+      <h1 className="text-heading-lg font-semibold">
         <span className="font-bold">{categoryName}</span>을 배송받을 주소를 <br />
         입력해주세요.
       </h1>
       <Field label="주소" required fieldRef={req.ref("address1")} error={req.error("address1")}>
         <AddressField aria-invalid={!!req.error("address1")} value={address1} onPick={handleComplete} />
-        {deliveryMessage && <p className={`text-base ${deliveryMessageColor}`}>{deliveryMessage}</p>}
+        {deliveryMessage && <p className={`text-body ${deliveryMessageColor}`}>{deliveryMessage}</p>}
       </Field>
       <Field label="상세주소" required fieldRef={req.ref("address2")} error={req.error("address2")}>
         <Input

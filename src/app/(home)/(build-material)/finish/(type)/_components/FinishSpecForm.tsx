@@ -64,7 +64,7 @@ function Increase({
     <div className="flex gap-3">
       <Separator orientation="vertical" className="h-auto" />
       <div className="flex flex-1 flex-col gap-3">
-        <label className="flex items-center justify-between text-[16px] text-gray-700">
+        <label className="flex items-center justify-between text-body text-gray-700">
           {label}
           <Switch
             checked={on}
@@ -77,7 +77,7 @@ function Increase({
         {on && (
           <>
             <NumberInput unit="mm" placeholder="추가할 길이를 입력해주세요" value={value} onChange={(v) => onChange(num(v))} />
-            <p className="flex items-center justify-between text-[16px]">
+            <p className="flex items-center justify-between text-body">
               <span className="text-gray-600">{sumLabel}</span>
               <span className="font-600 text-primary">{value != null && base != null ? `${value + base}mm` : "값을 입력해주세요"}</span>
             </p>

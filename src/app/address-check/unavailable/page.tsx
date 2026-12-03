@@ -125,8 +125,8 @@ export default function UnavailableDeliveryPage() {
               className="h-[60px] w-[60px]"
             />
             <div className="mt-5 flex-col gap-2">
-              <h1 className="text-[23px] font-700">입력한 주소는 오늘배송 불가해요</h1>
-              <p className="text-[17px] font-400 text-gray-500">
+              <h1 className="text-heading-lg font-700">입력한 주소는 오늘배송 불가해요</h1>
+              <p className="text-body-lg font-400 text-gray-500">
                 예상 도착시간이 18시보다 늦으면 오늘배송 불가해요
               </p>
             </div>
@@ -135,16 +135,16 @@ export default function UnavailableDeliveryPage() {
                 <div className="flex justify-between">
                   <div className="flex items-center">
                     <img src="/icons/truck.svg" alt="트럭" className="mr-3" />
-                    <span className="text-[17px] font-600">예상 도착시간</span>
+                    <span className="text-body-lg font-600">예상 도착시간</span>
                   </div>
-                  <span className="text-[17px] font-600 text-blue-500">
+                  <span className="text-body-lg font-600 text-blue-500">
                     {arrivalTimeFormatted || calculating}
                   </span>
                 </div>
                 <div className="flex gap-3 py-2">
                   <div className="mx-[14.5px] w-[3px] bg-gray-200"></div>
                   {remainingMinutes !== null && (
-                    <span className="mb-7 w-full text-base font-400 text-gray-500">
+                    <span className="mb-7 w-full text-body font-400 text-gray-500">
                       {`${address1}까지 ${formatRemainingTime(remainingMinutes)} 걸려요`}
                     </span>
                   )}
@@ -154,15 +154,15 @@ export default function UnavailableDeliveryPage() {
                 <div className="flex justify-between">
                   <div className="flex items-center">
                     <img src="/icons/tool.svg" alt="렌치" className="mr-3" />
-                    <span className="text-[17px] font-600">주문 확인 및 제작</span>
+                    <span className="text-body-lg font-600">주문 확인 및 제작</span>
                   </div>
-                  <span className="text-[17px] font-600 text-blue-500">
+                  <span className="text-body-lg font-600 text-blue-500">
                     {productionTimeFormatted || calculating}
                   </span>
                 </div>
                 <div className="flex gap-3 py-2">
                   <div className="mx-[14.5px] w-[3px] bg-gray-200"></div>
-                  <span className="mb-7 w-full text-base font-400 text-gray-500">
+                  <span className="mb-7 w-full text-body font-400 text-gray-500">
                     주문 확인하고 제작까지 30분 걸려요
                   </span>
                 </div>
@@ -171,7 +171,7 @@ export default function UnavailableDeliveryPage() {
                 <div className="flex justify-between">
                   <div className="flex items-center">
                     <img src="/icons/watch.svg" alt="시계" className="mr-3" />
-                    <span className="text-[17px] font-600">현재 시각</span>
+                    <span className="text-body-lg font-600">현재 시각</span>
                   </div>
                   <CurrentTime />
                 </div>

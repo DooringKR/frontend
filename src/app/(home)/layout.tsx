@@ -50,7 +50,7 @@ function Layout({
       {/* <Header /> */}
       {children}
 
-      {/* <footer className="fixed bottom-0 left-0 right-0 z-10 border-t bg-white text-sm font-semibold">
+      {/* <footer className="fixed bottom-0 left-0 right-0 z-10 border-t bg-white text-label font-semibold">
         <nav className="flex h-[68px] items-center justify-around px-4">
           {NAV_ITEMS.map(({ href, label, key }) => {
             const isActive = pathname === href;

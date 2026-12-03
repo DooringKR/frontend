@@ -85,7 +85,7 @@ const DrawerTitle = React.forwardRef<
   <DrawerPrimitive.Title
     ref={ref}
     className={cn(
-      "whitespace-pre-line text-[20px]/[28px] font-700 text-gray-900",
+      "whitespace-pre-line text-heading font-700 text-gray-900",
       className
     )}
     {...props}
@@ -99,7 +99,7 @@ const DrawerDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DrawerPrimitive.Description
     ref={ref}
-    className={cn("text-[16px]/[22px] font-400 text-gray-500", className)}
+    className={cn("text-body font-400 text-gray-500", className)}
     {...props}
   />
 ))

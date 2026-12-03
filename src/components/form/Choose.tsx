@@ -90,7 +90,7 @@ export default function Choose<V extends string>(props: ChooseProps<V>) {
         disabled={o.disabled}
         aria-invalid={invalid}
         variant="outline"
-        className="h-10 rounded-[12px] bg-background px-2 text-[16px] font-500 text-gray-700 data-[state=on]:border-primary data-[state=on]:bg-accent data-[state=on]:text-accent-foreground aria-[invalid=true]:border-destructive"
+        className="h-10 rounded-[12px] bg-background px-2 text-body font-500 text-gray-700 data-[state=on]:border-primary data-[state=on]:bg-accent data-[state=on]:text-accent-foreground aria-[invalid=true]:border-destructive"
       >
         {o.label}
       </ToggleGroupItem>
@@ -125,14 +125,14 @@ export default function Choose<V extends string>(props: ChooseProps<V>) {
         <span className="flex min-w-0 flex-1 flex-col gap-1">
           <span
             className={cn(
-              "text-[17px] font-600",
+              "text-body-lg font-600",
               o.disabled ? "" : o.emphasized && !picked(o.value) ? "text-red-600" : "text-gray-800",
             )}
           >
             {o.label}
             {o.badge && <span className="ml-1.5 align-middle">{o.badge}</span>}
           </span>
-          {o.description && <span className={cn("text-[14px] font-400", o.disabled ? "" : "text-gray-500")}>{o.description}</span>}
+          {o.description && <span className={cn("text-label font-400", o.disabled ? "" : "text-gray-500")}>{o.description}</span>}
         </span>
         </CardBody>
       </CardFrame>
@@ -179,12 +179,12 @@ function DetailPopup({
       <DialogContent className="flex max-h-[85vh] w-[calc(100%-20px)] max-w-[440px] flex-col gap-5 overflow-y-auto rounded-[24px] border-0 p-5 [&>button]:hidden">
         <div className="flex flex-col gap-1">
           <div className="flex items-center justify-between gap-3">
-            <DialogTitle className="text-[20px]/[28px] font-700 text-gray-900">{title}</DialogTitle>
+            <DialogTitle className="text-heading font-700 text-gray-900">{title}</DialogTitle>
             <DialogClose aria-label="닫기" className="shrink-0 text-gray-400">
               <X className="size-5" />
             </DialogClose>
           </div>
-          <DialogDescription className="text-[16px]/[22px] font-400 text-gray-500">{text}</DialogDescription>
+          <DialogDescription className="text-body font-400 text-gray-500">{text}</DialogDescription>
         </div>
         {images.length > 0 && (
           <Carousel>
@@ -249,7 +249,7 @@ function CardFrame<V extends string>({
   return (
     <div className={cn("flex rounded-[12px] border transition-colors", look, invalid && "border-destructive")}>
       {item}
-      <button type="button" onClick={onDetail} className="flex shrink-0 items-center self-stretch pl-3 pr-5 text-[15px]/[22px] font-500 text-gray-400">
+      <button type="button" onClick={onDetail} className="flex shrink-0 items-center self-stretch pl-3 pr-5 text-body-sm font-500 text-gray-400">
         자세히
         <ChevronRight className="size-5" />
       </button>
@@ -282,7 +282,7 @@ function ChooseSheet<V extends string>(props: ChooseProps<V>) {
         onClick={() => setOpen(true)}
         aria-label={props["aria-label"]}
         className={cn(
-          "flex h-[50px] w-full items-center justify-between rounded-[12px] border border-input bg-background px-4 text-left text-[17px] transition-colors hover:border-brand-100 focus-visible:border-brand-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-300",
+          "flex h-[50px] w-full items-center justify-between rounded-[12px] border border-input bg-background px-4 text-left text-body-lg transition-colors hover:border-brand-100 focus-visible:border-brand-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-300",
           props.className,
         )}
       >
@@ -304,12 +304,12 @@ function ChooseSheet<V extends string>(props: ChooseProps<V>) {
                   type="button"
                   disabled={o.disabled}
                   onClick={() => pick(o.value)}
-                  className="flex min-h-12 w-full items-center gap-3 rounded-[12px] px-3 py-2 text-left text-[17px] font-500 text-gray-700 hover:bg-muted disabled:text-gray-300"
+                  className="flex min-h-12 w-full items-center gap-3 rounded-[12px] px-3 py-2 text-left text-body-lg font-500 text-gray-700 hover:bg-muted disabled:text-gray-300"
                 >
                   {o.image && <OptionImage image={o.image} />}
                   <span className="flex min-w-0 flex-1 flex-col">
                     {o.label}
-                    {o.description && <span className="text-[14px] font-400 text-gray-500">{o.description}</span>}
+                    {o.description && <span className="text-label font-400 text-gray-500">{o.description}</span>}
                   </span>
                   {on && <Check className="size-5 shrink-0 text-primary" strokeWidth={2.5} />}
                 </button>

@@ -18,15 +18,15 @@ export default function OrderHeader({ order, isDelivery }: OrderHeaderProps) {
         <div className="flex gap-2">
           {!isDelivery ? <PickUpIcon /> : <MapIcon />}
           {!isDelivery ? (
-            <div className="text-[17px]/[24px] font-500 text-gray-500">픽업 주문</div>
+            <div className="text-body-lg font-500 text-gray-500">픽업 주문</div>
           ) : (
-            <div className="text-[17px]/[24px] font-500 text-gray-500">
+            <div className="text-body-lg font-500 text-gray-500">
               {(order as DeliveryOrder).road_address},{" "}
               {(order as DeliveryOrder).detail_address}
             </div>
           )}
         </div>
-        <div className="text-[26px]/[36px] font-700 text-gray-900">
+        <div className="text-title font-700 text-gray-900">
           {formatPrice(order.order_price)}원
         </div>
       </div>

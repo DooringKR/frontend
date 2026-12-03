@@ -11,7 +11,7 @@ const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex gap-4 py-3 text-[16px]">
+    <div className="flex gap-4 py-3 text-body">
       <div className="w-16 shrink-0 text-gray-500">{label}</div>
       <div className="min-w-0 flex-1 text-right text-gray-800">{children}</div>
     </div>
@@ -41,7 +41,7 @@ export default function SendClient({ amount }: { amount: number | null }) {
       >
         {copy.copied === "account" ? "복사됨" : "계좌번호 복사"}
       </Button>
-      {copy.failed && <p className="mx-5 mt-2 text-[14px] text-gray-500">복사하지 못했어요. {copy.failed} 를 길게 눌러 복사해 주세요</p>}
+      {copy.failed && <p className="mx-5 mt-2 text-label text-gray-500">복사하지 못했어요. {copy.failed} 를 길게 눌러 복사해 주세요</p>}
       <div className="mt-auto pt-10">
         <Footer />
       </div>

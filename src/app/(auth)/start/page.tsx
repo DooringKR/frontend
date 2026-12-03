@@ -202,7 +202,7 @@ function LoginPageContent() {
                             className="mx-auto"
                         />
                     </div>
-                    <h1 className="mb-2 text-2xl font-bold text-gray-800">
+                    <h1 className="mb-2 text-heading-lg font-bold text-gray-800">
                         급하게 가구가 <br />
                         필요한 모든 순간
                     </h1>
@@ -323,7 +323,7 @@ function LoginPageContent() {
             {/* 하단 안내 텍스트 */}
             <div className="px-8 pb-8 fixed bottom-0 w-full max-w-[460px]">
                 <div className="text-center">
-                    <p className="text-xs text-gray-400">
+                    <p className="text-caption text-gray-400">
                         로그인 시{" "}
                         <a
                             href="https://dooring.notion.site/barogagu-terms-of-use"
@@ -344,7 +344,7 @@ function LoginPageContent() {
                         </a>
                         에
                     </p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-caption text-gray-400">
                         동의하는 것으로 간주됩니다
                     </p>
                 </div>

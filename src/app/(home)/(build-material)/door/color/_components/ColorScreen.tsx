@@ -48,11 +48,11 @@ export default function ColorScreen({ title, colors, onNext }: { title: string; 
             <div className="flex flex-col gap-5 px-5">
                 <div className="flex flex-col items-start justify-center gap-3 rounded-[16px] border border-[#FFD6A7] bg-[#FFF7ED] p-5">
                     <div className="gap-1">
-                        <p className="text-[17px]/[24px] font-600 text-gray-800">
+                        <p className="text-body-lg font-600 text-gray-800">
                             원하는 색상이 없어도 <br />
                             직접 입력할 수 있어요
                         </p>
-                        <p className="text-[14px]/[20px] font-500 text-gray-500">원하는 브랜드, 색상, 두께를 입력하시면 확인 후 가능 여부를 안내드릴게요</p>
+                        <p className="text-label font-500 text-gray-500">원하는 브랜드, 색상, 두께를 입력하시면 확인 후 가능 여부를 안내드릴게요</p>
                     </div>
                     <Button variant="outline" size="md" onClick={() => setSheetOpen(true)} className="w-full">
                         색상 직접 입력
@@ -105,7 +105,7 @@ export default function ColorScreen({ title, colors, onNext }: { title: string; 
                                     // eslint-disable-next-line @next/next/no-img-element
                                     <img src={src(picked.image)} alt="" className="size-5 rounded-[4px] object-cover" />
                                 )}
-                                <p className="text-[16px]/[22px] font-500 text-primary">
+                                <p className="text-body font-500 text-primary">
                                     {picked
                                         ? (() => {
                                               const { label, description } = parseColorName(picked.name);

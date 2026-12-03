@@ -71,7 +71,7 @@ export default function AddressClientPage() {
     <div className="flex min-h-screen flex-col pt-[60px]">
       <TopNavigator backTo="/order/delivery" />
       <div className="flex flex-1 flex-col overflow-y-auto px-5 py-6 pb-40">
-        <h1 className="mb-5 text-[23px] font-700">배송주소</h1>
+        <h1 className="mb-5 text-heading-lg font-700">배송주소</h1>
         <div className="flex flex-col gap-[10px]">
           <Field label="주소" required fieldRef={req.ref("road")} error={req.error("road")}>
             <AddressField aria-invalid={!!req.error("road")} value={road} onPick={setRoad} />

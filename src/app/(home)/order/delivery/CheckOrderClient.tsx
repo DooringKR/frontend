@@ -63,7 +63,7 @@ export default function CheckOrderClientPage() {
       <ReceiveOptionBar icon="/icons/truck.svg" alt="트럭 아이콘" title="배송" onChange={() => changeReceiveOption(router)} bottomBarClassName="mt-4 mb-8" />
       <div className="flex-grow px-5">
         <section className="flex flex-col gap-3 py-5">
-          <h2 className="text-xl font-600 text-gray-800">주소 확인</h2>
+          <h2 className="text-heading font-600 text-gray-800">주소 확인</h2>
           <Field fieldRef={req.ref("address")} error={req.error("address")}>
             <NavRow
               card
@@ -82,14 +82,14 @@ export default function CheckOrderClientPage() {
         </section>
 
         <section className="flex flex-col gap-3 py-5">
-          <h2 className="text-xl font-600">배송일정 선택</h2>
+          <h2 className="text-heading font-600">배송일정 선택</h2>
           <Field fieldRef={req.ref("schedule")} error={req.error("schedule")}>
             <DeliveryScheduleSelector invalid={!!req.error("schedule")} />
           </Field>
         </section>
 
         <section className="flex flex-col gap-3 py-5">
-          <h2 className="text-xl font-600 text-gray-800">배송정보 확인</h2>
+          <h2 className="text-heading font-600 text-gray-800">배송정보 확인</h2>
           <Field fieldRef={req.ref("phone")} error={req.error("phone")}>
             <NavRow
               card

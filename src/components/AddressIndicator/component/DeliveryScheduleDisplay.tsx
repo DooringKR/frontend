@@ -32,8 +32,8 @@ const DeliveryScheduleDisplay: React.FC<DeliveryScheduleDisplayProps> = ({
             <CarIcon />
             오늘배송 가능
           </Badge>
-          <div className="h-[22px] text-[16px] font-500 text-[#3B82F6]">∙</div>
-          <div className="h-[22px] text-[16px] font-500 text-[#3B82F6]">
+          <div className="h-[22px] text-body font-500 text-[#3B82F6]">∙</div>
+          <div className="h-[22px] text-body font-500 text-[#3B82F6]">
             {timeLimit}
           </div>
         </div>
@@ -42,8 +42,8 @@ const DeliveryScheduleDisplay: React.FC<DeliveryScheduleDisplayProps> = ({
       return (
         <div className="flex flex-row items-center gap-2">
           <Badge color="blue">내일({getTomorrowDayOfWeek()}) 도착 보장</Badge>
-          <div className="h-[22px] text-[16px] font-500 text-[#3B82F6]">∙</div>
-          <div className="h-[22px] text-[16px] font-500 text-[#3B82F6]">
+          <div className="h-[22px] text-body font-500 text-[#3B82F6]">∙</div>
+          <div className="h-[22px] text-body font-500 text-[#3B82F6]">
             {timeLimit}
           </div>
         </div>
@@ -53,8 +53,8 @@ const DeliveryScheduleDisplay: React.FC<DeliveryScheduleDisplayProps> = ({
         <div className="flex flex-row flex-wrap gap-2">
           <Badge color="gray">{arrivalDate} 도착 보장</Badge>
           <div className="flex flex-row items-center gap-2">
-            <div className="h-[22px] text-[16px] font-500 text-gray-400">∙</div>
-            <div className="h-[22px] text-[16px] font-500 text-gray-400">
+            <div className="h-[22px] text-body font-500 text-gray-400">∙</div>
+            <div className="h-[22px] text-body font-500 text-gray-400">
               {timeLimit}
             </div>
           </div>
@@ -62,7 +62,7 @@ const DeliveryScheduleDisplay: React.FC<DeliveryScheduleDisplayProps> = ({
       );
     case "":
       return (
-        <div className="h-[28px] py-[3px] text-[16px] font-500 text-gray-400">
+        <div className="h-[28px] py-[3px] text-body font-500 text-gray-400">
           오늘배송 되는지 알 수 있어요
         </div>
       );

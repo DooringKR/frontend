@@ -43,7 +43,7 @@ export default function DevEnvironmentPage() {
             <div className="absolute inset-0 opacity-10">
                 <div className="grid grid-cols-10 gap-1 p-4">
                     {Array.from({ length: 50 }).map((_, index) => (
-                        <div key={index} className="text-xs animate-pulse text-green-500">
+                        <div key={index} className="text-caption animate-pulse text-green-500">
                             {Math.random() > 0.5 ? '1' : '0'}
                         </div>
                     ))}
@@ -54,9 +54,9 @@ export default function DevEnvironmentPage() {
                 <div className="flex items-center justify-between p-4 border-b border-green-500/50 bg-black/80">
                     <div className="flex items-center gap-3">
                         <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                            <span className="text-black font-bold text-sm">D</span>
+                            <span className="text-black font-bold text-label">D</span>
                         </div>
-                        <h1 className="text-xl font-bold text-green-400 font-mono">SYSTEM ENVIRONMENT</h1>
+                        <h1 className="text-heading font-bold text-green-400 font-mono">SYSTEM ENVIRONMENT</h1>
                     </div>
                     <button
                         onClick={() => goBack(router, "/dev/login")}
@@ -70,7 +70,7 @@ export default function DevEnvironmentPage() {
                     <div className="max-w-6xl mx-auto">
                         <div className="bg-black/80 border-2 border-green-500/50 rounded-lg p-6 mb-6">
                             <div className="flex justify-between items-center mb-4">
-                                <h2 className="text-lg font-semibold text-green-400 font-mono">[SYSTEM DATA]</h2>
+                                <h2 className="text-heading font-semibold text-green-400 font-mono">[SYSTEM DATA]</h2>
                                 <button
                                     onClick={() => copy.run("env", JSON.stringify(envInfo, null, 2))}
                                     className="bg-green-500/20 border-2 border-green-500 text-green-400 font-mono py-2 px-4 rounded hover:bg-green-500/30 hover:border-green-400 transition-all duration-300"
@@ -78,16 +78,16 @@ export default function DevEnvironmentPage() {
                                     {copy.copied === "env" ? "[COPIED]" : "[COPY]"}
                                 </button>
                             </div>
-                            {copy.failed && <p role="alert" className="mb-2 text-sm text-red-400">[ERROR] 복사가 막혔어요. 아래 내용을 직접 골라 복사하세요.</p>}
-                            <pre className="text-sm text-green-300 overflow-x-auto bg-black/50 p-4 rounded border border-green-500/30">
+                            {copy.failed && <p role="alert" className="mb-2 text-label text-red-400">[ERROR] 복사가 막혔어요. 아래 내용을 직접 골라 복사하세요.</p>}
+                            <pre className="text-label text-green-300 overflow-x-auto bg-black/50 p-4 rounded border border-green-500/30">
                                 {JSON.stringify(envInfo, null, 2)}
                             </pre>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="bg-black/50 border-2 border-green-500/30 rounded-lg p-6">
-                                <h3 className="text-lg font-semibold text-green-400 mb-4 font-mono">[DISPLAY INFO]</h3>
-                                <div className="space-y-3 text-sm">
+                                <h3 className="text-heading font-semibold text-green-400 mb-4 font-mono">[DISPLAY INFO]</h3>
+                                <div className="space-y-3 text-label">
                                     <div className="flex justify-between">
                                         <span className="text-green-500">Screen Size:</span>
                                         <span className="text-white font-mono">{envInfo.screenWidth} x {envInfo.screenHeight}</span>
@@ -104,8 +104,8 @@ export default function DevEnvironmentPage() {
                             </div>
 
                             <div className="bg-black/50 border-2 border-blue-500/30 rounded-lg p-6">
-                                <h3 className="text-lg font-semibold text-blue-400 mb-4 font-mono">[NETWORK INFO]</h3>
-                                <div className="space-y-3 text-sm">
+                                <h3 className="text-heading font-semibold text-blue-400 mb-4 font-mono">[NETWORK INFO]</h3>
+                                <div className="space-y-3 text-label">
                                     <div className="flex justify-between">
                                         <span className="text-blue-500">Status:</span>
                                         <span className={`font-mono ${envInfo.onLine ? 'text-green-400' : 'text-red-400'}`}>
@@ -124,8 +124,8 @@ export default function DevEnvironmentPage() {
                             </div>
 
                             <div className="bg-black/50 border-2 border-purple-500/30 rounded-lg p-6">
-                                <h3 className="text-lg font-semibold text-purple-400 mb-4 font-mono">[SYSTEM INFO]</h3>
-                                <div className="space-y-3 text-sm">
+                                <h3 className="text-heading font-semibold text-purple-400 mb-4 font-mono">[SYSTEM INFO]</h3>
+                                <div className="space-y-3 text-label">
                                     <div className="flex justify-between">
                                         <span className="text-purple-500">Platform:</span>
                                         <span className="text-white font-mono">{envInfo.platform}</span>
@@ -142,11 +142,11 @@ export default function DevEnvironmentPage() {
                             </div>
 
                             <div className="bg-black/50 border-2 border-yellow-500/30 rounded-lg p-6">
-                                <h3 className="text-lg font-semibold text-yellow-400 mb-4 font-mono">[PAGE INFO]</h3>
-                                <div className="space-y-3 text-sm">
+                                <h3 className="text-heading font-semibold text-yellow-400 mb-4 font-mono">[PAGE INFO]</h3>
+                                <div className="space-y-3 text-label">
                                     <div className="flex justify-between">
                                         <span className="text-yellow-500">Current URL:</span>
-                                        <span className="text-white text-xs break-all font-mono">{envInfo.url}</span>
+                                        <span className="text-white text-caption break-all font-mono">{envInfo.url}</span>
                                     </div>
                                     <div className="flex justify-between">
                                         <span className="text-yellow-500">Path:</span>
@@ -154,7 +154,7 @@ export default function DevEnvironmentPage() {
                                     </div>
                                     <div className="flex justify-between">
                                         <span className="text-yellow-500">Referrer:</span>
-                                        <span className="text-white text-xs break-all font-mono">{envInfo.referrer || 'NONE'}</span>
+                                        <span className="text-white text-caption break-all font-mono">{envInfo.referrer || 'NONE'}</span>
                                     </div>
                                 </div>
                             </div>

@@ -267,7 +267,7 @@ export default function StandardDoorPage() {
                     <>
                         {sizeFields(
                             <>
-                                <p className="text-[14px] text-gray-600">• 한쪽 문을 기준으로 입력해주세요.</p>
+                                <p className="text-label text-gray-600">• 한쪽 문을 기준으로 입력해주세요.</p>
                                 <FieldHint tone="green">• 가로 스끼(문틈) 값을 빼고 입력해주세요.</FieldHint>
                             </>,
                         )}

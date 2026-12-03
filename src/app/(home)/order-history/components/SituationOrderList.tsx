@@ -74,14 +74,14 @@ export function SituationOrderList({ onCount }: { onCount?: (n: number) => void 
         return (
           <Link key={r.id} href={`/order-history/situation/${r.id}`} className="flex items-center gap-3 rounded-[12px] border border-gray-200 px-5 py-4 active:bg-gray-50">
             <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between text-[14px] text-gray-500">
+              <div className="flex items-center justify-between text-label text-gray-500">
                 <span>{new Date(r.created_at).toLocaleDateString("ko-KR")}</span>
                 {st && <Badge color={st.color}>{st.text}</Badge>}
               </div>
-              <div className="mt-1 text-[17px] font-600 text-gray-800">
+              <div className="mt-1 text-body-lg font-600 text-gray-800">
                 {[...r.SituationOrderPart].sort((a, b) => a.position - b.position).map((p) => p.situation).join(" · ")}
               </div>
-              <div className="mt-1 text-[14px] text-gray-500">
+              <div className="mt-1 text-label text-gray-500">
                 {[r.urgent ? URGENT_NAME : null, ...r.SituationOrderPart.flatMap((p) => p.buttons)].filter(Boolean).join(", ")}
               </div>
             </div>

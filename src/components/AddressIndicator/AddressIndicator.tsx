@@ -40,7 +40,7 @@ const AddressIndicator: React.FC<AddressIndicatorProps> = props => {
           });
         }}
       >
-        <div className="text-[20px] font-600 text-gray-700">
+        <div className="text-heading font-600 text-gray-700">
           {address ? address : <GradientEffectText text="주소를 입력해주세요" />}
         </div>
         <div className="flex items-center justify-center">

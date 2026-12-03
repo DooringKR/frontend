@@ -6,7 +6,7 @@ import NaverBlogIcon from "public/icons/naver-blog";
 
 function Footer() {
   return (
-    <div className="flex flex-col gap-3 bg-gray-50 px-5 pt-[32px] pb-[100px] text-[14px]/[20px] text-gray-400">
+    <div className="flex flex-col gap-3 bg-gray-50 px-5 pt-[32px] pb-[100px] text-label text-gray-400">
       <div>
         <div className="font-700">주식회사 도어링</div>
         <div className="font-400 ">사업자 등록번호 : 828-88-03247 | 대표 : 최범주</div>

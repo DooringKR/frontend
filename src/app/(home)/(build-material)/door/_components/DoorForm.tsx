@@ -70,7 +70,7 @@ export function ChooseOrUnknown<V extends string>({
             />
             <div className="flex shrink-0 items-center gap-2">
                 <Checkbox id={id} checked={unknown} onCheckedChange={(v) => onUnknownChange(v === true)} />
-                <Label htmlFor={id} className="text-[16px] text-gray-700">
+                <Label htmlFor={id} className="text-body text-gray-700">
                     모름
                 </Label>
             </div>

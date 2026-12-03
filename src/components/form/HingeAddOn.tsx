@@ -65,7 +65,7 @@ export default function HingeAddOn({
                   placeholder="예) 블룸"
                   value={brand === BRAND_UNKNOWN ? "" : (brand ?? "")}
                   onChange={(e) => onBrandChange(e.target.value)}
-                  className="col-span-2 h-10 text-[16px]"
+                  className="col-span-2 h-10 text-body"
                 />
                 <Choose
                   aria-label="경첩 브랜드 모름"

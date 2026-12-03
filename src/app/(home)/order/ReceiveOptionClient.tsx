@@ -42,7 +42,7 @@ export default function ReceiveOptionClientPage() {
     <div className="pt-[60px]">
       <TopNavigator />
       <div className="p-5">
-        <h1 className="text-[23px] font-700">
+        <h1 className="text-heading-lg font-700">
           상품 받는 방법을
           <br />
           선택해주세요
@@ -74,7 +74,7 @@ export default function ReceiveOptionClientPage() {
           description={FACTORY_ADDRESS}
           footer={
             <div className="flex w-full flex-col gap-2">
-              {copy.failed && <p className="select-all text-[14px] text-gray-600">{copy.failed}</p>}
+              {copy.failed && <p className="select-all text-label text-gray-600">{copy.failed}</p>}
               <div className="flex gap-3">
                 <Button variant="secondary" className="flex-1" onClick={() => setSheetOpen(false)}>
                   닫기

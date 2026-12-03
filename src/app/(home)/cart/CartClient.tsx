@@ -174,11 +174,11 @@ export default function CartClient() {
       ) : (
         <>
           <div className="flex flex-col gap-6 p-5 pb-[120px]">
-            <div className="text-xl font-600">상품 {hasSet ? setRows.length : rows.length}개</div>
+            <div className="text-heading font-600">상품 {hasSet ? setRows.length : rows.length}개</div>
 
             {hasSet && (
               <section className="flex flex-col gap-3">
-                <h2 className="text-[16px] font-600 text-gray-800">세트 상품</h2>
+                <h2 className="text-body font-600 text-gray-800">세트 상품</h2>
                 {setRows.map((ci) => (
                   <CartRow key={ci.id} item={ci} extra={extras[ci.id!]} />
                 ))}
@@ -187,7 +187,7 @@ export default function CartClient() {
 
             {singleRows.length > 0 && (
               <section className="flex flex-col gap-3">
-                <h2 className="text-[16px] font-600 text-gray-800">개별 상품</h2>
+                <h2 className="text-body font-600 text-gray-800">개별 상품</h2>
                 {hasSet && <Notice tone="blue">세트상품 구매 후 개별 상품을 구매할 수 있습니다.</Notice>}
                 <div className={hasSet ? "pointer-events-none flex flex-col gap-3 opacity-50" : "flex flex-col gap-3"}>
                   {singleRows.map((ci) => (
@@ -215,8 +215,8 @@ export default function CartClient() {
           <BottomBar
             aside={
               <div className="flex flex-col">
-                <span className="text-[17px] font-600 text-gray-700">{total.toLocaleString()}원</span>
-                <span className="text-[14px] text-gray-500">예상 주문금액</span>
+                <span className="text-body-lg font-600 text-gray-700">{total.toLocaleString()}원</span>
+                <span className="text-label text-gray-500">예상 주문금액</span>
               </div>
             }
           >

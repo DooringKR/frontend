@@ -100,7 +100,7 @@ export default function SituationOrderDetailPage() {
           <EmptyState text="주문을 찾을 수 없어요" action={{ label: "주문 내역", onClick: () => router.replace("/order-history") }} />
         ) : (
           <>
-            <div className="flex items-center justify-between pb-2 pt-5 text-[14px] text-gray-500">
+            <div className="flex items-center justify-between pb-2 pt-5 text-label text-gray-500">
               <span>{new Date(order.created_at).toLocaleDateString("ko-KR")} 주문</span>
               {st && <Badge color={st.color}>{st.text}</Badge>}
             </div>
@@ -112,13 +112,13 @@ export default function SituationOrderDetailPage() {
                   {[p.buttons.join(", ") || "직접 입력", p.memo, p.amount_note].filter(Boolean).join("\n")}
                   {p.current_photo_paths.length > 0 && (
                     <div className="mt-2">
-                      <div className="mb-1 text-[14px] text-gray-500">현재 상태</div>
+                      <div className="mb-1 text-label text-gray-500">현재 상태</div>
                       <PhotoThumbs size="row" photos={photosOf(p, "current")} />
                     </div>
                   )}
                   {p.photo_paths.length > 0 && (
                     <div className="mt-2">
-                      <div className="mb-1 text-[14px] text-gray-500">참고 사진</div>
+                      <div className="mb-1 text-label text-gray-500">참고 사진</div>
                       <PhotoThumbs size="row" photos={photosOf(p, "ref")} />
                     </div>
                   )}

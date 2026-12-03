@@ -23,7 +23,7 @@ export default function OrderItemsList({ orderItems }: OrderItemsListProps) {
 
   return (
     <div className="flex flex-col gap-4 px-5 py-4">
-      <div className="text-[17px]/[24px] font-600 text-gray-800">주문 상품</div>
+      <div className="text-body-lg font-600 text-gray-800">주문 상품</div>
       <div className="space-y-5">
         {sortedItems.map((item: any) => {
 
@@ -31,9 +31,9 @@ export default function OrderItemsList({ orderItems }: OrderItemsListProps) {
             <div key={item.id}>
               <div className="mb-3 flex items-start justify-between">
                 <div className="flex-1">
-                  <div className="mb-1 flex items-center gap-2 text-[17px]/[24px] font-600 text-gray-900">
+                  <div className="mb-1 flex items-center gap-2 text-body-lg font-600 text-gray-900">
                     {item.nick_name && (
-                      <Badge color="gray" weight="weak" className="text-[12px]/[16px] py-px">
+                      <Badge color="gray" weight="weak" className="text-caption py-px">
                         {item.nick_name}
                       </Badge>
                     )}
@@ -43,12 +43,12 @@ export default function OrderItemsList({ orderItems }: OrderItemsListProps) {
                         : item.detail_product_type}
                     </span>
                   </div>
-                  <div className="text-[14px]/[20px] font-500 text-gray-500">
+                  <div className="text-label font-500 text-gray-500">
                     {item.item_count}개 × {item.unit_price === 0 ? "별도견적" : `${formatPrice(item.unit_price)}원`}
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-[17px]/[24px] font-600 text-gray-900">
+                  <div className="text-body-lg font-600 text-gray-900">
                     {item.unit_price === 0 ? "별도견적" : `${formatPrice(item.unit_price * item.item_count)}원`}
                   </div>
                 </div>

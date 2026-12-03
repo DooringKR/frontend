@@ -59,7 +59,7 @@ function OrderHistoryPage() {
           situationCount === 0 && <EmptyState text="주문 내역이 없어요" action={{ label: "주문하기", onClick: () => router.push("/request") }} />
         ) : (
           <div className="flex flex-col gap-4">
-            <div className="text-sm text-gray-600">총 {orders.length}개의 주문 내역</div>
+            <div className="text-label text-gray-600">총 {orders.length}개의 주문 내역</div>
             {orders.slice(0, shown).map((o) => (
               <OrderCard key={o.order.id} orderWithItems={o} />
             ))}

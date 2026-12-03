@@ -42,11 +42,11 @@ export default function SelectableOptionCard({
       <label className="flex cursor-pointer items-center gap-2 self-stretch rounded-[12px] transition-colors hover:bg-muted">
         {showImage && imageUrl && <Image src={imageUrl} alt={title} width={56} height={56} className="size-14 rounded-lg object-cover" />}
         <span className="flex flex-1 flex-col">
-          <span className="flex items-center gap-1 text-[16px]/5 font-700 text-gray-700">
+          <span className="flex items-center gap-1 text-body font-700 text-gray-700">
             {title}
             {showChip && chipText && <Badge color={chipColor}>{chipText}</Badge>}
           </span>
-          {description && <span className="text-[14px]/5 text-gray-500">{description}</span>}
+          {description && <span className="text-label text-gray-500">{description}</span>}
         </span>
         <Checkbox checked={checked} onCheckedChange={(v) => onChange(v === true)} aria-label={title} />
       </label>

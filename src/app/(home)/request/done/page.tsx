@@ -107,8 +107,8 @@ export default function RequestDonePage() {
         <img src="/img/request/done-chat.svg" alt="" className="mx-auto w-[168px]" />
         <ol className="flex gap-1.5">
           {STEPS.map((s, i) => (
-            <li key={s} className="flex-1 break-keep rounded-[10px] bg-gray-100 px-1.5 py-2 text-center text-[14px]/[20px] font-600 text-gray-600">
-              <span className="block text-[12px] text-primary">{i + 1}</span>
+            <li key={s} className="flex-1 break-keep rounded-[10px] bg-gray-100 px-1.5 py-2 text-center text-label font-600 text-gray-600">
+              <span className="block text-caption text-primary">{i + 1}</span>
               {s}
             </li>
           ))}
@@ -116,12 +116,12 @@ export default function RequestDonePage() {
         {/* amp-mask: 세션 리플레이에서 성함·주소를 가린다 */}
         <div className="amp-mask rounded-xl border border-gray-200 bg-gray-50 px-4 pb-4 pt-3">
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-[14px] font-600 text-gray-500">보낼 내용</span>
+            <span className="text-label font-600 text-gray-500">보낼 내용</span>
             <Button variant="inverse" size="sm" onClick={() => copy.run("box", text)}>
               {copy.copied === "box" ? "복사됨" : "복사"}
             </Button>
           </div>
-          <p className="select-all whitespace-pre-line text-[16px]/[25px] text-gray-900">{text}</p>
+          <p className="select-all whitespace-pre-line text-body text-gray-900">{text}</p>
         </div>
       </div>
       <div className="h-[140px]" />

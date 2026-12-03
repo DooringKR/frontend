@@ -52,7 +52,7 @@ export default function PickUpClientPage() {
         <PickUpAddressCard />
       </ReceiveOptionBar>
       <div className="flex flex-col gap-3 p-5">
-        <h1 className="text-xl font-600">픽업정보 확인</h1>
+        <h1 className="text-heading font-600">픽업정보 확인</h1>
         <Field fieldRef={req.ref("phone")} error={req.error("phone")}>
           <NavRow
             card
@@ -83,7 +83,7 @@ export default function PickUpClientPage() {
         </Field>
       </div>
       <section className="flex flex-col gap-3 px-5">
-        <h2 className="text-xl font-600">픽업일정 선택</h2>
+        <h2 className="text-heading font-600">픽업일정 선택</h2>
         <Field label="원하는 날짜 픽업" fieldRef={req.ref("schedule")} error={req.error("schedule")}>
           <DateTimeRow
             label="희망 픽업"

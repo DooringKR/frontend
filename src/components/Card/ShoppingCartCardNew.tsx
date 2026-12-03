@@ -460,9 +460,9 @@ const ShoppingCartCardNew: React.FC<ShoppingCartCardNewProps> = ({
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="flex w-full flex-col gap-3 rounded-[16px] border border-gray-200 bg-white p-5">
       <div className="flex items-center justify-between gap-3">
-        <div className="flex min-w-0 flex-1 items-center gap-2 text-[17px] font-600 text-gray-800">
+        <div className="flex min-w-0 flex-1 items-center gap-2 text-body-lg font-600 text-gray-800">
           {nickName && (
-            <Badge color="gray" weight="weak" className="text-[12px]/[16px] py-px">
+            <Badge color="gray" weight="weak" className="text-caption py-px">
               {nickName}
             </Badge>
           )}
@@ -476,16 +476,16 @@ const ShoppingCartCardNew: React.FC<ShoppingCartCardNewProps> = ({
         </CollapsibleTrigger>
       </div>
 
-      <CollapsibleContent className="flex flex-col space-y-2 text-[15px] font-400 text-gray-600">{renderDetails(details.data)}</CollapsibleContent>
+      <CollapsibleContent className="flex flex-col space-y-2 text-body-sm font-400 text-gray-600">{renderDetails(details.data)}</CollapsibleContent>
 
       {(showPrice || hasStepper) && (
         <div className={cn("flex items-center justify-between", open && "border-t border-gray-100 pt-2")}>
           <div>
             {showPrice && (
-              <div className="text-[18px]/[26px] font-600 text-gray-900">
+              <div className="text-heading font-600 text-gray-900">
                 {price.toLocaleString()}
-                <span className="ml-1 text-[13px] font-400 text-gray-500">원</span>
-                {detailProductType !== "롱문" && <span className="ml-1 text-[13px] font-400 text-gray-500">부터~</span>}
+                <span className="ml-1 text-caption font-400 text-gray-500">원</span>
+                {detailProductType !== "롱문" && <span className="ml-1 text-caption font-400 text-gray-500">부터~</span>}
               </div>
             )}
           </div>

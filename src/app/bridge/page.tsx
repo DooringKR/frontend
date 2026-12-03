@@ -40,8 +40,8 @@ function BridgePage() {
             </defs>
           </svg>
           <div>
-            <div className="text-[26px] leading-[36px] text-gray-900 font-bold">주문 즉시 제작,</div>
-            <div className="text-[26px] leading-[36px] font-bold bg-gradient-to-r from-[#172554] to-[#2563EB] bg-clip-text text-transparent">오늘 안에 배송.</div>
+            <div className="text-title leading-[36px] text-gray-900 font-bold">주문 즉시 제작,</div>
+            <div className="text-title leading-[36px] font-bold bg-gradient-to-r from-[#172554] to-[#2563EB] bg-clip-text text-transparent">오늘 안에 배송.</div>
           </div>
           <div>
             <svg xmlns="http://www.w3.org/2000/svg" width="81" height="80" viewBox="0 0 81 80" fill="none">
@@ -71,7 +71,7 @@ function BridgePage() {
           href="/start"
           className="px-4 py-5 rounded-[12px] bg-white outline outline-4 outline-[#BFDBFE] flex flex-col gap-3 items-center"
         >
-          <div className="text-[17px] leading-[24px] text-center font-pretendard font-semibold text-[#364153]">웹으로 시작하기</div>
+          <div className="text-body-lg leading-[24px] text-center font-pretendard font-semibold text-[#364153]">웹으로 시작하기</div>
           <div className="flex justify-center items-center gap-2 w-full">
             <div className="flex justify-center items-center gap-1 rounded-[8px] bg-[#FEF2F2] px-[10px] py-[4px]">
               <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
@@ -85,7 +85,7 @@ function BridgePage() {
                   </clipPath>
                 </defs>
               </svg>
-              <div className="text-center font-pretendard font-medium text-[#EF4444] text-[14px] leading-[20px]">첫 주문 50% 할인</div>
+              <div className="text-center font-pretendard font-medium text-[#EF4444] text-label leading-[20px]">첫 주문 50% 할인</div>
             </div>
             <div className="flex justify-center items-center gap-1 rounded-[8px] bg-[#EFF6FF] px-[10px] py-[4px]">
               <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
@@ -98,7 +98,7 @@ function BridgePage() {
                   </clipPath>
                 </defs>
               </svg>
-              <div className="text-center font-pretendard font-medium text-[#3B82F6] text-[14px] leading-[20px]">인기</div>
+              <div className="text-center font-pretendard font-medium text-[#3B82F6] text-label leading-[20px]">인기</div>
             </div>
           </div>
         </Link>

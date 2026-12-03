@@ -35,7 +35,7 @@ export default function FaqCard() {
 
     return (
         <div className="px-2 py-[40px] flex flex-col">
-            <div className="px-4 text-[20px]/[28px] font-700 text-gray-800">자주 묻는 질문</div>
+            <div className="px-4 text-heading font-700 text-gray-800">자주 묻는 질문</div>
             {faqData.map((faq, index) => {
                 const isOpen = openIndex === index;
                 return (
@@ -43,10 +43,10 @@ export default function FaqCard() {
                         <CollapsibleTrigger
                             className={`${isOpen ? "mt-2" : "my-2"} flex w-full items-center justify-between gap-[10px] px-4 py-3 text-left`}
                         >
-                            <span className={`text-[17px]/[24px] font-500 ${isOpen ? "text-blue-500" : "text-gray-500"}`}>{faq.question}</span>
+                            <span className={`text-body-lg font-500 ${isOpen ? "text-blue-500" : "text-gray-500"}`}>{faq.question}</span>
                             <ChevronDown className={`size-5 shrink-0 transition-transform ${isOpen ? "rotate-180 text-blue-500" : "-rotate-90 text-gray-400"}`} />
                         </CollapsibleTrigger>
-                        <CollapsibleContent className="px-3 pb-3 text-[16px]/[22px] font-400 text-gray-500">{faq.answer}</CollapsibleContent>
+                        <CollapsibleContent className="px-3 pb-3 text-body font-400 text-gray-500">{faq.answer}</CollapsibleContent>
                         {index < faqData.length - 1 && <Separator className="mx-4 w-auto" />}
                     </Collapsible>
                 );

@@ -49,7 +49,7 @@ export function useAction({ holdOnSuccess = false }: { holdOnSuccess?: boolean }
 export function ActionError({ error, className }: { error?: string | null; className?: string }) {
   if (!error) return null;
   return (
-    <p role="alert" className={`text-[14px] text-destructive ${className ?? ""}`}>
+    <p role="alert" className={`text-label text-destructive ${className ?? ""}`}>
       {error}
     </p>
   );

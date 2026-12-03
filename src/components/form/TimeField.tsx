@@ -31,7 +31,7 @@ function Wheel({ items, start, onPick }: { items: string[]; start: number; onPic
       className="h-40 w-20 text-center"
     >
       {items.map((v, i) => (
-        <SwiperSlide key={v} className={cn("flex items-center justify-center text-[18px]", i === at ? "font-700 text-primary" : "text-gray-500")}>
+        <SwiperSlide key={v} className={cn("flex items-center justify-center text-heading", i === at ? "font-700 text-primary" : "text-gray-500")}>
           {v}
         </SwiperSlide>
       ))}
@@ -106,7 +106,7 @@ export default function TimeField({
         {open && (
           <>
             <Wheel items={HOURS} start={h0} onPick={setH} />
-            <span className="text-[18px] text-gray-500">:</span>
+            <span className="text-heading text-gray-500">:</span>
             <Wheel items={minutes} start={m0} onPick={setM} />
           </>
         )}

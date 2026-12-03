@@ -43,8 +43,8 @@ export default function NavRow({
     <>
       {icon && <span className={cn("shrink-0 text-gray-500", disabled && "opacity-40")}>{icon}</span>}
       <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className={cn("text-[17px] font-600", disabled ? "" : "text-gray-800")}>{label}</span>
-        {description && <span className={cn("text-[14px]", disabled ? "" : "text-gray-500")}>{description}</span>}
+        <span className={cn("text-body-lg font-600", disabled ? "" : "text-gray-800")}>{label}</span>
+        {description && <span className={cn("text-label", disabled ? "" : "text-gray-500")}>{description}</span>}
       </span>
       {external ? (
         <ArrowUpRight className={cn("size-5 shrink-0", disabled ? "text-gray-200" : "text-gray-400")} />

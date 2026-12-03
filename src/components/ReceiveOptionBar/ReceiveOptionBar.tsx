@@ -20,7 +20,7 @@ export default function ReceiveOptionBar({ icon, alt, title, onChange, bottomBar
         <div className="flex gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={icon} alt={alt} className="h-6 w-6" />
-          <h1 className="text-[17px] font-600">{title}</h1>
+          <h1 className="text-body-lg font-600">{title}</h1>
         </div>
         <Button variant="link" size="sm" onClick={onChange}>
           변경

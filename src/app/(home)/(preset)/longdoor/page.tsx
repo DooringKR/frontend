@@ -315,7 +315,7 @@ export default function LongDoorPage() {
 
                 {/* 문짝 개수 */}
                 <div className="flex items-center justify-between rounded-2xl border border-gray-200 bg-white px-4 py-3">
-                    <div className="text-[16px]/[22px] font-600 text-gray-800">문짝 개수</div>
+                    <div className="text-body font-600 text-gray-800">문짝 개수</div>
                     <QuantitySelector
                         quantity={quantity}
                         trashable={false}
@@ -353,7 +353,7 @@ export default function LongDoorPage() {
                 {door_height != null && door_height > 0 && (
                     <div className="w-full rounded-2xl border border-gray-200 bg-gray-50 p-4">
                         <Field label="보링(경첩 구멍) 개수 · 치수" required fieldRef={req.ref("boring")} error={req.error("boring")}>
-                            <p className="text-[14px] text-gray-500">모든 문에 공통으로 적용돼요. 문을 클릭하면 해당 문만 개별 수정할 수 있어요.</p>
+                            <p className="text-label text-gray-500">모든 문에 공통으로 적용돼요. 문을 클릭하면 해당 문만 개별 수정할 수 있어요.</p>
                             <ChooseOrUnknown
                                 label="공통 보링 개수"
                                 options={BORING_OPTIONS}
@@ -390,10 +390,10 @@ export default function LongDoorPage() {
                 {/* 문짝 미리보기(5개씩 2줄 배치) */}
                 <div className="w-full">
                     <div className="mb-3 flex items-end justify-between">
-                        <div className="text-[14px] font-400 text-gray-600 whitespace-pre-line">
+                        <div className="text-label font-400 text-gray-600 whitespace-pre-line">
                             {"문을 클릭하면 각 문의 가로 길이와 보링 치수를 설정할 수 있어요."}
                         </div>
-                        {/* <div className="text-[16px] font-600 text-blue-500 whitespace-pre-line text-right">
+                        {/* <div className="text-body font-600 text-blue-500 whitespace-pre-line text-right">
                             {"문을 클릭하면\n개별 문의 가로 길이를 설정할 수 있어요."}
                         </div> */}
                     </div>
@@ -436,7 +436,7 @@ export default function LongDoorPage() {
                                         {doorWidth != null && (
                                             <div className="absolute inset-x-0 top-1 flex items-center justify-center">
                                                 <div
-                                                    className={`rounded-md px-1.5 py-[2px] text-[11px] font-600 ${isSelected ? "bg-blue-50 text-blue-700" : "bg-white/90 text-gray-800"
+                                                    className={`rounded-md px-1.5 py-[2px] text-caption font-600 ${isSelected ? "bg-blue-50 text-blue-700" : "bg-white/90 text-gray-800"
                                                         }`}
                                                 >
                                                     {doorWidth}mm
@@ -446,7 +446,7 @@ export default function LongDoorPage() {
                                         {hingeLabel && (
                                             <div className="absolute inset-x-0 bottom-1 flex items-center justify-center">
                                                 <div
-                                                    className={`rounded-md px-2 py-[2px] text-[16px] font-700 ${isSelected ? "bg-blue-50 text-blue-700" : "bg-white/80 text-gray-800"
+                                                    className={`rounded-md px-2 py-[2px] text-body font-700 ${isSelected ? "bg-blue-50 text-blue-700" : "bg-white/80 text-gray-800"
                                                         }`}
                                                 >
                                                     {hingeLabel}
@@ -458,7 +458,7 @@ export default function LongDoorPage() {
                             );
                         })}
                     </div>
-                    <div className="mt-2 text-[12px]/[16px] font-400 text-gray-500">
+                    <div className="mt-2 text-caption font-400 text-gray-500">
                         최소 1개 ~ 최대 10개까지 선택할 수 있어요.
                     </div>
                 </div>
@@ -467,7 +467,7 @@ export default function LongDoorPage() {
                 {selectedDoorIndex !== null && selectedDoorIndex < quantity && (
                     <div className="w-full rounded-2xl border-2 border-blue-300 bg-blue-50 p-4">
                         <div className="mb-3 flex items-center justify-between">
-                            <div className="text-[16px] font-700 text-blue-800">{selectedDoorIndex + 1}번 문 상세 정보</div>
+                            <div className="text-body font-700 text-blue-800">{selectedDoorIndex + 1}번 문 상세 정보</div>
                             <Button variant="link" size="sm" onClick={() => setSelectedDoorIndex(null)}>
                                 닫기
                             </Button>
@@ -494,7 +494,7 @@ export default function LongDoorPage() {
                                         >
                                             {/* 경첩 방향 표시는 그림 안에만 노출 */}
                                             <div className="absolute inset-x-0 bottom-2 flex items-center justify-center">
-                                                <div className="rounded-md bg-white/85 px-2 py-[2px] text-[13px] font-700 text-gray-800">
+                                                <div className="rounded-md bg-white/85 px-2 py-[2px] text-caption font-700 text-gray-800">
                                                     {doors[selectedDoorIndex]?.hinge_direction === HingeDirection.LEFT
                                                         ? "좌경"
                                                         : doors[selectedDoorIndex]?.hinge_direction === HingeDirection.RIGHT
@@ -506,7 +506,7 @@ export default function LongDoorPage() {
                                         {/* 세로 길이: 그림 우측에 별도 영역으로 고정 (우측 칼럼) */}
                                         <div className="flex h-[200px] w-[60px] items-center justify-center">
                                             {door_height ? (
-                                                <div className="rounded-md bg-white/85 px-2 py-1 text-[12px] font-700 text-gray-800">
+                                                <div className="rounded-md bg-white/85 px-2 py-1 text-caption font-700 text-gray-800">
                                                     {door_height}mm
                                                 </div>
                                             ) : null}
@@ -515,7 +515,7 @@ export default function LongDoorPage() {
 
                                     {/* 가로 길이: 그림 아래 별도 영역 */}
                                     {doors[selectedDoorIndex]?.door_width ? (
-                                        <div className="rounded-md bg-white/85 px-2 py-1 text-[12px] font-700 text-gray-800">
+                                        <div className="rounded-md bg-white/85 px-2 py-1 text-caption font-700 text-gray-800">
                                             {doors[selectedDoorIndex]!.door_width}mm
                                         </div>
                                     ) : null}
@@ -535,7 +535,7 @@ export default function LongDoorPage() {
                                 <Field label="이 문의 보링" className="border-t border-gray-200 pt-3">
                                     {!hasDoorBoringOverride(selectedDoorIndex) ? (
                                         <div className="flex items-center justify-between rounded-lg bg-gray-100 px-3 py-2">
-                                            <span className="text-[14px] text-gray-600">공통값 사용 중</span>
+                                            <span className="text-label text-gray-600">공통값 사용 중</span>
                                             <Button variant="link" size="sm" onClick={() => setDoorBoringFromCommon(selectedDoorIndex)}>
                                                 개별 수정
                                             </Button>
@@ -549,7 +549,7 @@ export default function LongDoorPage() {
                                             return (
                                                 <>
                                                     <div className="flex items-center justify-between">
-                                                        <span className="text-[14px] text-gray-600">개별 입력 중</span>
+                                                        <span className="text-label text-gray-600">개별 입력 중</span>
                                                         <Button variant="link" size="sm" onClick={() => clearDoorBoringOverride(idx)}>
                                                             공통값 사용
                                                         </Button>

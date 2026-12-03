@@ -36,7 +36,7 @@ export default function Sheet({
           <div className="flex w-full items-center justify-between gap-3">
             <DrawerTitle>{title}</DrawerTitle>
             {headerAction && (
-              <button type="button" onClick={headerAction.onClick} className="shrink-0 text-[15px]/[22px] font-500 text-gray-400">
+              <button type="button" onClick={headerAction.onClick} className="shrink-0 text-body-sm font-500 text-gray-400">
                 {headerAction.label}
               </button>
             )}

@@ -22,7 +22,7 @@ export default function Notice({
     <div
       role={tone === "red" ? "alert" : undefined}
       className={cn(
-        "flex gap-2 rounded-[12px] px-4 py-3 text-[14px]",
+        "flex gap-2 rounded-[12px] px-4 py-3 text-label",
         tone === "gray" && "bg-muted text-gray-600",
         tone === "blue" && "bg-brand-50 text-brand-600",
         tone === "red" && "bg-red-50 text-red-600",

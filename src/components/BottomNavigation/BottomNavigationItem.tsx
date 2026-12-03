@@ -25,7 +25,7 @@ const BottomNavigationItem: React.FC<BottomNavigationItemProps> = ({
         {isActive ? activeIcon : icon}
       </div>
       <span
-        className={`text-[11px]/[16px] font-500 ${isActive ? "text-gray-800" : "text-gray-400"}`}
+        className={`text-caption font-500 ${isActive ? "text-gray-800" : "text-gray-400"}`}
       >
         {label}
       </span>

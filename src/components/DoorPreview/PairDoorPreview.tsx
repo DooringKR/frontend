@@ -424,7 +424,7 @@ const PairDoorPreview: React.FC<PairDoorPreviewProps> = ({
       <div className="flex w-full justify-center pt-3 gap-4">
         <div className="flex items-center gap-2">
           <Badge color="gray">가로</Badge>
-          <div className="text-[17px]">
+          <div className="text-body-lg">
             {DoorWidth !== undefined && DoorWidth !== null && DoorWidth !== 0 ? (
               <span className="font-500 text-gray-800">{DoorWidth * 2}mm ({DoorWidth} × 2)</span>
             ) : (
@@ -434,7 +434,7 @@ const PairDoorPreview: React.FC<PairDoorPreviewProps> = ({
         </div>
         <div className="flex items-center gap-2">
           <Badge color="gray">세로</Badge>
-          <div className="text-[17px]">
+          <div className="text-body-lg">
             {DoorHeight !== undefined && DoorHeight !== null && DoorHeight !== 0 ? (
               <span className="font-500 text-gray-800">{DoorHeight}mm</span>
             ) : (

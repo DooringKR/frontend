@@ -38,7 +38,7 @@ export default function VehicleClientPage() {
     <div className="flex min-h-screen flex-col bg-white pb-5 pt-[60px]">
       <TopNavigator backTo="/order/pickup" />
       <div className="flex-1 flex-col overflow-y-auto px-5 pb-20">
-        <h1 className="mt-5 text-[23px] font-700">픽업차량 종류</h1>
+        <h1 className="mt-5 text-heading-lg font-700">픽업차량 종류</h1>
         <Field className="mt-5" fieldRef={req.ref("vehicle")} error={req.error("vehicle")}>
           <Choose aria-label="픽업차량 종류" value={vehicle} onChange={setVehicle} options={OPTIONS} />
           {vehicle === VehicleType.DIRECT_INPUT && (

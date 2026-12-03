@@ -96,14 +96,14 @@ export default function PhotoPick({
         )}
       >
         {busy ? <Loader2 className="size-7 animate-spin text-gray-400" /> : <ImagePlus className="size-7 text-gray-400" />}
-        <span className="break-keep text-[14px] text-gray-500">{busy ? "올리는 중" : full ? `${maxFiles}장을 다 골랐어요` : placeholder}</span>
-        <span className="text-[12px] text-gray-400">
+        <span className="break-keep text-label text-gray-500">{busy ? "올리는 중" : full ? `${maxFiles}장을 다 골랐어요` : placeholder}</span>
+        <span className="text-caption text-gray-400">
           최대 {maxSizeMB}MB · {maxFiles}장
         </span>
       </button>
       <input ref={input} type="file" accept={accept} multiple hidden onChange={(e) => (add(e.target.files), (e.target.value = ""))} />
       {notice && (
-        <p role="alert" className="text-[14px] text-destructive">
+        <p role="alert" className="text-label text-destructive">
           {notice}
         </p>
       )}

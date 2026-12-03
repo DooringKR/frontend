@@ -18,10 +18,10 @@ const OrderGuideCard: React.FC<OrderGuideCardProps> = ({ href }) => {
         >
             <div className="flex items-center gap-5 flex-1">
                 <div className="flex flex-col items-start gap-1 flex-1">
-                    <h3 className="text-[17px]/[24px] font-600 text-brand-600 leading-6">
+                    <h3 className="text-body-lg font-600 text-brand-600 leading-6">
                         자재별 주문 가이드
                     </h3>
-                    <p className="text-[14px]/[20px] font-500 text-gray-500 leading-5">
+                    <p className="text-label font-500 text-gray-500 leading-5">
                         각 자재별 상세 주문 방법을 확인하세요
                     </p>
                 </div>

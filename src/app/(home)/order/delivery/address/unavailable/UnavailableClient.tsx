@@ -85,8 +85,8 @@ function UnavailableClientPage() {
         <div className="flex flex-grow flex-col gap-5">
           <img src={"/icons/exclamation-mark.svg"} alt="느낌표 아이콘" className="h-12 w-12" />
           <div className="flex flex-col gap-2">
-            <h1 className="text-[26px] font-700">입력한 주소는 오늘배송 불가해요.</h1>
-            <span className="text-[17px] font-400 text-gray-500">
+            <h1 className="text-title font-700">입력한 주소는 오늘배송 불가해요.</h1>
+            <span className="text-body-lg font-400 text-gray-500">
               예상 도착시간이 18시보다 늦으면 오늘배송 불가해요
             </span>
           </div>
@@ -95,9 +95,9 @@ function UnavailableClientPage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <TruckIcon width={32} height={32} />
-                <span className="text-[17px]/[24px] font-600 text-gray-800">예상 도착 시간</span>
+                <span className="text-body-lg font-600 text-gray-800">예상 도착 시간</span>
               </div>
-              <span className="text-[17px]/[24px] font-600 text-blue-500">
+              <span className="text-body-lg font-600 text-blue-500">
                 {isLoading ? <Loading variant="inline" label="계산 중" /> : failed ? "계산하지 못했어요" : arrivalTimeFormatted}
               </span>
             </div>
@@ -109,7 +109,7 @@ function UnavailableClientPage() {
                 marginX="mx-[14.5px]"
                 width="w-[3px]"
               />
-              <span className="text-[16px]/[22px] font-400 text-gray-500">
+              <span className="text-body font-400 text-gray-500">
                 {remainingMinutes === null
                   ? failed
                     ? "걸리는 시간을 계산하지 못했어요"
@@ -121,9 +121,9 @@ function UnavailableClientPage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <WrenchIcon width={32} height={32} />
-                <span className="text-[17px]/[24px] font-600 text-gray-800">주문 확인 및 제작</span>
+                <span className="text-body-lg font-600 text-gray-800">주문 확인 및 제작</span>
               </div>
-              <span className="text-[17px]/[24px] font-600 text-blue-500">
+              <span className="text-body-lg font-600 text-blue-500">
                 {formatCurrentTimePlus30()}
               </span>
             </div>
@@ -135,7 +135,7 @@ function UnavailableClientPage() {
                 marginX="mx-[14.5px]"
                 width="w-[3px]"
               />
-              <span className="text-[16px]/[22px] font-400 text-gray-500">
+              <span className="text-body font-400 text-gray-500">
                 주문 확인하고 제작까지 30분 걸려요
               </span>
             </div>
@@ -143,7 +143,7 @@ function UnavailableClientPage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <ClockIcon width={32} height={32} />
-                <span className="text-[17px]/[24px] font-600 text-gray-800">현재 시각</span>
+                <span className="text-body-lg font-600 text-gray-800">현재 시각</span>
               </div>
               <CurrentTime textColor="text-blue-500" />
             </div>
