@@ -106,8 +106,8 @@ export default function SitePage() {
               value={s.elevator === null ? null : s.elevator ? "yes" : "no"}
               onChange={v => s.set({ elevator: v === "yes" })}
               options={[
-                { value: "yes", label: "있음", image: <Pictogram name="elevator" /> },
-                { value: "no", label: "없음", image: <Pictogram name="stairs" /> },
+                { value: "yes", label: "있음", image: <Pictogram name="elevator-yes" /> },
+                { value: "no", label: "없음", image: <Pictogram name="elevator-no" /> },
               ]}
             />
           </Field>

@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "behaviors": "tsx scripts/behavior-coverage.ts"
+    "behaviors": "tsx scripts/behavior-coverage.ts",
+    "pictogram:types": "dooring-pictogram types",
+    "pictogram:check": "dooring-pictogram check"
   },
   "dependencies": {
     "@amplitude/analytics-browser": "^2.27.0",
@@ -95,5 +97,9 @@
     "*.{json,md,css}": [
       "prettier --write"
     ]
+  },
+  "dooringPictogram": {
+    "project": "baro-as",
+    "types": "src/components/pictogram/names.ts"
   }
 }

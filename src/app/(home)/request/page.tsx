@@ -291,8 +291,8 @@ export default function RequestStartPage() {
                 {/* 풀세트 ✕ · 일부 가구 ○ 그림 — 설명과 선택지 사이(2026-11-23 사용자 그림 그대로) */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={FULLSET.image} alt="주방 전체를 새로 하는 풀세트는 ✕, 일부 가구만 바꾸는 경우는 ○" width={1005} height={603} className="mb-2 h-auto w-full" />
-                <NavRow card label="아니요, 일부 가구만 필요해요" icon={<Pictogram name="partial" />} onClick={() => api?.scrollNext()} />
-                <NavRow card external href={FULLSET.formUrl} label="네, 주방 풀세트예요" icon={<Pictogram name="whole" />} />
+                <NavRow card label="아니요, 일부 가구만 필요해요" icon={<Pictogram name="partial-add" />} onClick={() => api?.scrollNext()} />
+                <NavRow card external href={FULLSET.formUrl} label="네, 주방 풀세트예요" icon={<Pictogram name="whole-swap" />} />
               </CarouselItem>
             ) : sl.kind === "buttons" ? (
               <CarouselItem key={`${sl.s.slug}-buttons`} className="flex flex-col gap-5 px-5">

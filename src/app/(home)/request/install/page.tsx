@@ -74,8 +74,8 @@ export default function InstallPage() {
             )
           }
           options={[
-            { value: "yes", label: "시공까지 해주세요", image: <Pictogram name="install" /> },
-            { value: "no", label: "시공은 필요없어요, 물건만 받을게요", image: <Pictogram name="noinstall" /> },
+            { value: "yes", label: "시공까지 해주세요", image: <Pictogram name="install-yes" /> },
+            { value: "no", label: "시공은 필요없어요, 물건만 받을게요", image: <Pictogram name="install-no" /> },
           ]}
         />
       </Field>
@@ -120,7 +120,7 @@ export default function InstallPage() {
                 {
                   value: "quick",
                   label: CARRIER_LABEL.quick,
-                  image: <Pictogram name="delivery" />,
+                  image: <Pictogram name="delivery-truck" />,
                   badge: <MoneyChip>배송비 착불</MoneyChip>,
                 },
                 {
@@ -128,7 +128,7 @@ export default function InstallPage() {
                   label: CARRIER_LABEL.parcel,
                   disabled: s.urgent,
                   description: s.urgent ? "바로배송은 택배로 받을 수 없어요" : undefined,
-                  image: <Pictogram name="delivery" />,
+                  image: <Pictogram name="delivery-truck" />,
                   badge: (
                     <Chips>
                       <TimeChip>3일 이상 소요</TimeChip>
@@ -136,7 +136,7 @@ export default function InstallPage() {
                     </Chips>
                   ),
                 },
-                { value: "pickup", label: "직접 픽업", image: <Pictogram name="pickup" /> },
+                { value: "pickup", label: "직접 픽업", image: <Pictogram name="self-pickup" /> },
               ]}
             />
           </Field>

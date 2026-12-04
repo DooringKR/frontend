@@ -45,8 +45,8 @@ export const SITUATIONS: Situation[] = [
     question: "어떤 문짝이 필요한가요?",
     // 품목정리의 「주방(상하부장·냉장고장)」 위계는 두 칸으로 펼친다(2026-11-15 사용자 「추천대로」 — 페이지를 늘리지 않는다)
     buttons: ["주방 상하부장", "주방 냉장고장", "베란다 창고문", "붙박이장", "신발장", "화장대장"],
-    pictograms: { "주방 상하부장": "kitchenDoor", "주방 냉장고장": "flap", "베란다 창고문": "storage", 붙박이장: "longdoor", 신발장: "shoes", 화장대장: "vanity" },
-    pictogram: "door",
+    pictograms: { "주방 상하부장": "kitchen-door", "주방 냉장고장": "fridge-flap", "베란다 창고문": "balcony-door", 붙박이장: "closet-door", 신발장: "shoe-cabinet", 화장대장: "vanity-cabinet" },
+    pictogram: "door-swap",
     asksHinge: true,
     current: "기존에 교체할 문짝의 사진을 찍어주세요",
     example: "떨어진 문짝 교체가 필요해요, 싱크대 전체 문짝을 새것으로 바꾸고 싶어요",
@@ -58,8 +58,8 @@ export const SITUATIONS: Situation[] = [
     question: "어떤 가구가 필요한가요?",
     // 화장대장 추가(2026-11-23 사용자) — 어드민 intake FURNITURE 에 「화장대장 → 화장대」가 이미 있다
     buttons: ["붙박이장", "신발장", "화장대장", "냉장고장", "키큰 수납장", "아일랜드장", "베란다 창고장"],
-    pictograms: { 붙박이장: "longdoor", 신발장: "shoes", 화장대장: "vanity", 냉장고장: "fridge", "키큰 수납장": "tall", 아일랜드장: "island", "베란다 창고장": "storage" },
-    pictogram: "partial",
+    pictograms: { 붙박이장: "closet-door", 신발장: "shoe-cabinet", 화장대장: "vanity-cabinet", 냉장고장: "fridge-cabinet", "키큰 수납장": "tall-cabinet", 아일랜드장: "island-cabinet", "베란다 창고장": "balcony-door" },
+    pictogram: "partial-add",
     asksHinge: true,
     asksFullset: true,
     example: "붙박이장 5자가 필요해요, 아일랜드장 2000mm가 필요해요",
@@ -70,8 +70,8 @@ export const SITUATIONS: Situation[] = [
     subtitle: "기존 가구가 있던 자리에 새로운 가구를 넣어보세요",
     question: "어떤 가구를 교체하실 건가요?",
     buttons: ["식기세척기자리 수납장", "붙박이장 내부 교체", "냉장고자리 수납장"],
-    pictograms: { "식기세척기자리 수납장": "fill", "붙박이장 내부 교체": "inner", "냉장고자리 수납장": "fridgeFill" },
-    pictogram: "cabinet",
+    pictograms: { "식기세척기자리 수납장": "dishwasher-fill", "붙박이장 내부 교체": "closet-inner", "냉장고자리 수납장": "fridge-fill" },
+    pictogram: "cabinet-swap",
     asksFullset: true,
     current: "기존에 교체할 가구의 사진을 찍어주세요",
     example: "식기세척기 자리에 서랍장을 넣고 싶어요, 이불장을 옷걸이장으로 바꾸고 싶어요",
@@ -87,7 +87,7 @@ export const URGENT_WHEN_SHORT = "당일~3일";
 /** 품목 그림 — 상황 안 대응표에서(같은 이름이 여러 상황에 있다), 없으면 상황 그림 */
 export const pictogramOf = (slug: SituationSlug, name: string): PictogramName => {
   const x = SITUATIONS.find((s) => s.slug === slug);
-  return x?.pictograms[name] ?? x?.pictogram ?? "partial";
+  return x?.pictograms[name] ?? x?.pictogram ?? "partial-add";
 };
 
 /**

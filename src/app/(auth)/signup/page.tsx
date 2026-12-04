@@ -26,13 +26,13 @@ import { Loading } from "@/components/state/StateViews";
 import Pictogram, { type PictogramName } from "@/components/pictogram/Pictogram";
 
 // 업체 유형 → 애널리틱스 object_name(예전 시트 줄과 같은 값)
-// picto = 선택지 그림(scripts/pictograms 의 join* 장면, 시공은 드릴 install 그대로)
+// picto = 선택지 그림(드라이브 「픽토그램/바로키친AS/가입 유형」, 시공은 드릴 install-yes 그대로)
 const BUSINESS_TYPES: { value: BusinessType; track: string; picto: PictogramName }[] = [
-    { value: BusinessType.INTERIOR, track: "interior", picto: "joinInterior" },
-    { value: BusinessType.FACTORY, track: "factory", picto: "joinFactory" },
-    { value: BusinessType.CONSTRUCTION, track: "construction", picto: "install" },
-    { value: BusinessType.INDIVIDUAL_SALES, track: "individual_sales", picto: "joinSales" },
-    { value: BusinessType.ETC, track: "etc", picto: "joinEtc" },
+    { value: BusinessType.INTERIOR, track: "interior", picto: "join-interior" },
+    { value: BusinessType.FACTORY, track: "factory", picto: "join-factory" },
+    { value: BusinessType.CONSTRUCTION, track: "construction", picto: "install-yes" },
+    { value: BusinessType.INDIVIDUAL_SALES, track: "individual_sales", picto: "join-sales" },
+    { value: BusinessType.ETC, track: "etc", picto: "join-etc" },
 ];
 
 // 개인고객 링크
@@ -199,8 +199,8 @@ export default function SignupPage() {
                         <Choose
                             aria-label="개인고객이신가요?"
                             options={[
-                                { value: "yes", label: "네, 개인고객이에요", image: <Pictogram name="joinCustomer" /> },
-                                { value: "no", label: "아니에요", image: <Pictogram name="joinCompany" /> },
+                                { value: "yes", label: "네, 개인고객이에요", image: <Pictogram name="join-customer" /> },
+                                { value: "no", label: "아니에요", image: <Pictogram name="join-company" /> },
                             ]}
                             value={isIndividualCustomer === null ? null : isIndividualCustomer ? "yes" : "no"}
                             onChange={(v) => setIsIndividualCustomer(v === "yes")}

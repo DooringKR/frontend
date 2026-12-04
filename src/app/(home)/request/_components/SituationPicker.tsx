@@ -47,7 +47,7 @@ export default function SituationPicker({ invalid }: { invalid?: boolean }) {
             value: "urgent",
             label: URGENT_NAME,
             emphasized: true,
-            image: <Pictogram name="urgent" />,
+            image: <Pictogram name="urgent-fix" />,
             // 조건 칩은 이름 옆(2026-11-15 사용자) — 시간은 옅은 파랑 + 시계, 금액은 꽉 찬 빨강으로 종류가 갈리게
             badge: (
               <Chips>
@@ -92,7 +92,7 @@ export default function SituationPicker({ invalid }: { invalid?: boolean }) {
         }
         // 부제 — 노션 QA 「품목정리」(2026-11-15 사용자 「부제 넣어」)
         description="이미 원하는 문짝 사이즈를 아시거나, 특정 사이즈 합판 가공이 필요하면 여기로 입력해주세요"
-        icon={<Pictogram name="diy" />}
+        icon={<Pictogram name="diy-order" />}
         disabled={anyPicked}
         onClick={() => {
           trackRequest("Branch Chosen", { branch: "diy" });
@@ -104,7 +104,7 @@ export default function SituationPicker({ invalid }: { invalid?: boolean }) {
         // 이름·부제 — 노션 QA 「품목정리」·「단계별 가구 종류 및 시나리오 수정」의 「가구 단순 수리」(옛 「자재 필요없는 수리」)
         label="가구 단순 수리"
         description="서랍 레일이 고장났거나, 문짝이 처져서 수리가 필요하신가요?"
-        icon={<Pictogram name="repair" />}
+        icon={<Pictogram name="repair-only" />}
         disabled={anyPicked}
         onClick={() => {
           trackRequest("Branch Chosen", { branch: "repair" });

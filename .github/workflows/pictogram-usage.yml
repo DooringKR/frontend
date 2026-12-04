@@ -1,0 +1,18 @@
+# 코드가 부르는 그림 이름을 어드민 pictogram_usages 에 올린다(main 푸시 때 그 레포 몫을 통째로 바꿔 쓴다).
+# 드라이브 「픽토그램/01_반영 현황」 시트와 pictogram_status 의 「이름 바뀜」·「코드에서 안 씀」·「그림 없음」이 이걸 본다.
+name: pictogram-usage
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx -y -p dooring-design@^0.2.0 dooring-pictogram scan --upload
+        env:
+          PICTOGRAM_SYNC_SECRET: ${{ secrets.PICTOGRAM_SYNC_SECRET }}

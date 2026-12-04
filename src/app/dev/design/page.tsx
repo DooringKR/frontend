@@ -16,7 +16,7 @@ import PhotoThumbs from "@/components/media/PhotoThumbs";
 import NavTiles from "@/components/nav/NavTiles";
 import NavRow from "@/components/nav/NavRow";
 import Pictogram from "@/components/pictogram/Pictogram";
-import { PICTOGRAMS, type PictogramName } from "@/components/pictogram/paths";
+import { PICTOGRAM_NAMES } from "@/components/pictogram/names";
 import BottomBar from "@/components/overlay/BottomBar";
 import ConfirmSheet from "@/components/overlay/ConfirmSheet";
 import Sheet from "@/components/overlay/Sheet";
@@ -161,16 +161,16 @@ export default function DesignPage() {
             {
               value: "storage",
               label: "창고문",
-              image: <Pictogram name="storage" />,
+              image: <Pictogram name="balcony-door" />,
               detail: { text: "사진이 두 장이면 밀어서 넘깁니다.", images: ["/img/request/storage.jpg", "/img/production-case/case1_thumbnail.png"] },
             },
-            { value: "fridge", label: "냉장고장", image: <Pictogram name="fridge" /> },
+            { value: "fridge", label: "냉장고장", image: <Pictogram name="fridge-cabinet" /> },
           ]}
         />
       </Spec>
-      <Spec id="pictogram" title="선택지 그림 — 강조할 부분만 파랑(scripts/pictograms)">
+      <Spec id="pictogram" title="선택지 그림 — 드라이브 「픽토그램/바로키친AS」">
         <div className="grid grid-cols-6 gap-3">
-          {(Object.keys(PICTOGRAMS) as PictogramName[]).map((n) => (
+          {PICTOGRAM_NAMES.map((n) => (
             <div key={n} className="flex flex-col items-center gap-1 text-caption text-gray-400">
               <Pictogram name={n} />
               {n}
