@@ -17,6 +17,12 @@ const COMPANY = "주식회사 도어링";
 /** 푸터 「환불규정」과 같은 문서 */
 const REFUND_URL = "https://witty-sundae-3d1.notion.site/305b6a70ff3980a5b2a2ffb5f4694b89";
 
+/**
+ * 토스페이먼츠 가맹 심사용 링크(2026-12-09) → 토스 TEST 채널. 다른 링크는 env 채널(KCP LIVE) 그대로.
+ * ponytail: 링크 하나뿐이라 코드에 둔다. 심사가 끝나면 이 줄을 지운다(링크는 어드민 pay_requests b69e2179…, 시험 현장).
+ */
+const TOSS_REVIEW: Record<string, string> = { "b69e2179-8eb7-4182-bff9-e2f7ef113c3e": "channel-key-5a7d600c-f57c-487a-9714-335491ae5ec6" };
+
 const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 const when = (iso: string) =>
   new Date(iso).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
@@ -42,12 +48,15 @@ const HEAD: Record<PayInfo["status"], { title: string; subtitle?: string }> = {
  * 서버가 포트원에 다시 물은 상태를 받는다. 결제창이 돌려준 값으로 「완료」를 띄우지 않는다.
  */
 export default function PayClient({ token, initial, redirectError }: { token: string; initial: PayInfo; redirectError: string | null }) {
-  const [info, setInfo] = useState(initial);
+  const review = TOSS_REVIEW[token];
+  const [info, setInfo] = useState(review ? { ...initial, test: true } : initial);
   const pay = useAction();
 
   // 모바일 결제창이 붙여 돌려준 쿼리(paymentId·code·message)는 한 번 보이고 주소에서 뺀다
   useEffect(() => {
     if (redirectError && initial.status === "open") pay.setError(redirectError);
+    // 심사 링크는 어드민이 결제를 모른다 — 결제창이 성공으로 돌려보냈으면 이 화면에서만 완료로
+    if (review && !redirectError && new URLSearchParams(window.location.search).has("paymentId")) setInfo((i) => ({ ...i, status: "paid", paidAt: new Date().toISOString() }));
     if (window.location.search) window.history.replaceState(null, "", window.location.pathname);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 처음 한 번
   }, []);
@@ -63,12 +72,13 @@ export default function PayClient({ token, initial, redirectError }: { token: st
   const start = () =>
     pay.run(async () => {
       const storeId = process.env.NEXT_PUBLIC_PORTONE_STORE_ID;
-      const channelKey = process.env.NEXT_PUBLIC_PORTONE_CHANNEL_KEY;
+      const channelKey = review ?? process.env.NEXT_PUBLIC_PORTONE_CHANNEL_KEY;
       if (!storeId || !channelKey) throw new Error("결제 설정이 없어요.");
       const res = await PortOne.requestPayment({
         storeId,
         channelKey,
-        paymentId: info.paymentId,
+        // 심사 링크는 누를 때마다 새 번호 — 시험 결제가 돼도 링크가 닫히지 않는다
+        paymentId: review ? `${info.paymentId}${Date.now().toString(36)}` : info.paymentId,
         // KCP 는 100바이트까지 — 한글 30자 남짓
         orderName: `${SERVICE} ${info.label}`.slice(0, 30),
         totalAmount: info.amount,
@@ -78,6 +88,11 @@ export default function PayClient({ token, initial, redirectError }: { token: st
         // KCP 모바일은 site_name 필수, shop_user_id 는 타입이 요구(로그인이 없어 결제 번호로)
         bypass: { kcp_v2: { site_name: SERVICE, shop_user_id: info.paymentId } },
       });
+      if (review) {
+        if (res?.code) throw new Error(res.message || "결제가 되지 않았어요.");
+        setInfo({ ...info, status: "paid", paidAt: new Date().toISOString() });
+        return;
+      }
       const now = await recheck();
       if (now.status !== "open") return;
       throw new Error(res?.code ? res.message || "결제가 되지 않았어요." : "결제를 확인하지 못했어요. 잠시 뒤 다시 열어 주세요.");
