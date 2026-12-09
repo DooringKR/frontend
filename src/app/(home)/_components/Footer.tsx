@@ -37,17 +37,24 @@ function Footer() {
         </Link>
       </div>
 
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-x-4 gap-y-2 whitespace-nowrap">
         <div className="font-400">@ 2025 주식회사 도어링</div>
         <div className="flex gap-4">
-          <Link
-            href="https://witty-sundae-3d1.notion.site/305b6a70ff3980a5b2a2ffb5f4694b89"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline cursor-pointer hover:text-gray-600 transition-colors"
-          >
-            환불규정
-          </Link>
+          {[
+            ["이용약관", "https://dooring.notion.site/barogagu-terms-of-use"],
+            ["개인정보처리방침", "https://dooring.notion.site/barogagu-privacy"],
+            ["환불규정", "https://witty-sundae-3d1.notion.site/305b6a70ff3980a5b2a2ffb5f4694b89"],
+          ].map(([label, href]) => (
+            <Link
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline cursor-pointer hover:text-gray-600 transition-colors"
+            >
+              {label}
+            </Link>
+          ))}
         </div>
       </div>
     </div>
