@@ -98,8 +98,20 @@ function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `
+              // 카카오 로그인 콜백 주소(#access_token=…&provider_refresh_token=…)가 Amplitude 로 가지 않게(2026-12-14):
+              // 주소에 토큰이 있으면 수집을 끈 채(optOut) 시작하고, 로그인 처리(Supabase)가 주소를 정리한 뒤 다시 켠다.
+              // init 을 미루면 로더가 기본값으로 스스로 init 해 버려서 init 은 바로 부른다.
+              var hasToken = function () { return /(access|refresh)_token=/.test(location.hash); };
+              var tokenOnLoad = hasToken();
+              // 다음 페이지의 Previous Page Location 은 sessionStorage AMP_URL_INFO 에서 오므로 저장할 때 # 뒤를 뗀다
+              var setItem = Storage.prototype.setItem;
+              Storage.prototype.setItem = function (k, v) {
+                if (k === 'AMP_URL_INFO' && typeof v === 'string') v = v.replace(/#[^"]*/g, '');
+                return setItem.call(this, k, v);
+              };
               window.amplitude.add(window.sessionReplay.plugin({sampleRate: 1}));
               window.amplitude.init('1c3c986b6f0e608a2b6d193d238e06c4', {
+                optOut: tokenOnLoad,
                 fetchRemoteConfig: true,
                 autocapture: {
                   attribution: true,
@@ -113,6 +125,15 @@ function RootLayout({
                   frustrationInteractions: true
                 }
               });
+              if (tokenOnLoad) {
+                var n = 0;
+                var t = setInterval(function () {
+                  if (hasToken() && ++n < 25) return;
+                  clearInterval(t);
+                  if (hasToken()) history.replaceState(history.state, '', location.pathname + location.search);
+                  window.amplitude.setOptOut(false);
+                }, 200);
+              }
             `,
           }}
         />
