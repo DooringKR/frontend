@@ -52,10 +52,6 @@ export default function ConfirmPage() {
   // 금액은 노션 단가 라이브러리(2026-11-18 「한 곳으로」) — 첫 장 칩과 같은 값
   const fees = useFees();
   const urgentFee = feeOf(fees, URGENT_PRICE);
-  const pickedFees = picked.flatMap((x) => {
-    const fee = feeOf(fees, x.name);
-    return fee ? [{ ...x, fee }] : [];
-  });
   const travel = s.installNeeded ? travelFee(fees, s.travelMinutes) : null;
   const r = s.receive;
 
@@ -151,14 +147,11 @@ export default function ConfirmPage() {
       </div>
 
       {/* 비용 — 바로배송 혜택·출장비 산정 방식 설명 문구는 사용자가 준다(지어 넣지 말 것) */}
-      {(s.urgent || s.installNeeded || pickedFees.length > 0) && (
+      {(s.urgent || s.installNeeded) && (
         <div className="flex flex-col divide-y divide-gray-100 rounded-xl bg-gray-50 px-4">
           {/* 단가를 못 읽으면 금액 대신 「확인 후 안내」 — 틀린 금액을 보이지 않는다 */}
           {s.urgent && <Row label={URGENT_NAME}>{urgentFee ? won(urgentFee) : "확인 후 안내"}</Row>}
-          {/* 상황 추가금액 — 첫 장 칩과 같은 금액(QA 「선택지별 추가금액 시나리오」) */}
-          {pickedFees.map((x) => (
-            <Row key={x.slug} label={x.name}>{won(x.fee)}</Row>
-          ))}
+          {/* 상황 서비스비는 안 보인다 — 실무자가 시공 등급을 고른 뒤 견적서로 안내(2026-12-17 사용자) */}
           {s.installNeeded && (
             <Row label="출장비">
               {s.travelMinutes == null

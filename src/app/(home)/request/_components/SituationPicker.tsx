@@ -71,7 +71,8 @@ export default function SituationPicker({ invalid }: { invalid?: boolean }) {
           value: x.slug,
           label: x.name,
           image: <Pictogram name={x.pictogram} />,
-          badge: feeOf(fees, x.name) ? <MoneyChip>{EXTRA}</MoneyChip> : undefined,
+          // 상황 서비스비 칩은 안 보인다(2026-12-17 사용자 「금액은 숨겨, 칩을 일단 만들지 말아봐」):
+          // 서비스비 = 시공비(실무자가 고르는 소·중·대·특대) + 매출이라 주문할 때는 정해지지 않는다
           description: x.subtitle,
           // 글 이름표는 오히려 읽기 어려워 픽토그램 + 밑에 이름(2026-11-15 사용자), 카드 폭 전체에 네 칸씩(QA 「4열로」)
           extra: s.situations.includes(x.slug) ? <ButtonPictos slug={x.slug} buttons={x.buttons} /> : undefined,
